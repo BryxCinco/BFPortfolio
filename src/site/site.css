@@ -444,11 +444,11 @@
 }
 .bar-tools { justify-self: end; display: flex; align-items: center; gap: 0.5rem; }
 
-@media (max-width: 1279px) {
+@media (max-width: 1419px) {
   .bar-in { grid-template-columns: 1fr auto; }
   .nav, .bar-tools .hide-m { display: none; }
 }
-@media (min-width: 1280px) { .only-m { display: none !important; } }
+@media (min-width: 1420px) { .only-m { display: none !important; } }
 
 /* theme switch: a square knob that slides */
 .tswitch {
@@ -1313,7 +1313,7 @@ html { -webkit-text-size-adjust: 100%; }
 .auto-btn { white-space: nowrap; }
 .hero-name .serif { white-space: nowrap; }
 @media (min-width: 1101px) { .hero-name { font-size: clamp(4.25rem, min(8vw, 14svh), 9.5rem); } }
-@media (min-width: 1280px) and (max-width: 1499px) { .nav a { padding-inline: 0.55rem; } }
+@media (min-width: 1420px) and (max-width: 1599px) { .nav a { padding-inline: 0.5rem; } .nav a sup { display: none; } }
 @media (max-width: 639px) { .portrait .tag-v { display: none; } }
 
 /* ==========================================================================
@@ -1638,3 +1638,5 @@ html.dark .impact { --line1: #0B0B0C; }
 .field select option { background: var(--tile); color: var(--ink); }
 .field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; }
 @media (max-width: 767px) { .field-pair { grid-template-columns: 1fr; } }
+/* the brand never wraps onto extra lines */
+.brand-name { white-space: nowrap; }

@@ -468,7 +468,7 @@ const INTENTS = [
   {
     test: (q) => has(q, 'design tools?', 'canva', 'figma', 'photoshop', 'design'),
     reply: () => ({
-      text: 'For design he uses Canva for quick social graphics, Figma for wireframes and clickable prototypes, plus Photoshop, Framer, CapCut and DaVinci for visuals and video.',
+      text: "He mostly designs right in code, building clickable prototypes in React you can try on a phone. Around that: Canva for quick social graphics, Figma for layouts, and Photoshop, Framer, CapCut and DaVinci for visuals and video.",
       attach: { type: 'stack', category: 'design' },
       chips: ['Which AI tools do you use?', 'What dev tools do you use?'],
     }),

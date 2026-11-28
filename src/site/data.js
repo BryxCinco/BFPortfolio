@@ -190,8 +190,8 @@ export const SERVICES = [
   {
     id: 'design',
     title: 'UI/UX design',
-    line: 'Wireframes and clickable prototypes you can try before a single line of code.',
-    includes: ['Figma wireframes and prototypes', 'Design systems', 'Redesigns of existing sites'],
+    line: 'Designed right in the browser: clickable prototypes you can try on your own phone, not just pictures of one.',
+    includes: ['Clickable prototypes built in code', 'Design systems and style guides', 'Redesigns of existing sites'],
     example: 'Chess Fantasy, Krea',
   },
 ];
