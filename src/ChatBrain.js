@@ -241,15 +241,39 @@ const INTENTS = [
         "Yes — Brian is open to work: full-time roles, internships and collabs. He's based in Manila, happy with hybrid, remote or onsite, and usually replies within 24 hours.",
         'Oo! Open si Brian sa full-time, internship at collabs. Taga-Manila siya, okay sa hybrid, remote o onsite, at kadalasan sumasagot within 24 hours.'),
       attach: { type: 'contact' },
-      chips: tl ? ['Magkano expected salary niya?', 'Ano mga project niya?'] : ['What is your expected salary?', 'What projects have you built?'],
+      chips: tl ? ['Remote ba o onsite?', 'Ano mga project niya?'] : ['What work modality do you prefer?', 'What projects have you built?'],
     }),
   },
   {
-    test: (q) => has(q, 'salary', 'compensation', 'expected pay', 'rate', 'sahod', 'sweldo'),
+    test: (q) =>
+      has(q, 'freelance', 'services?', 'commission', 'quote', 'pricing', 'prices?', 'presyo', 'rates?', 'how much (for|is|does|would)', 'magkano', 'hire (you|him) for a project', 'pagawa', 'magpagawa', 'can you make (me )?a', 'gawan mo (ako|kami)'),
     reply: (q, tl) => ({
       text: say(tl,
-        'His expected salary is ₱22,000 to ₱40,000 a month, depending on the scope of the role, the work setup and the full package.',
-        'Ang expected salary niya ay ₱22,000 hanggang ₱40,000 kada buwan, depende sa scope ng role, work setup at buong package.'),
+        "Yes, Brian takes freelance work: AI features, websites and landing pages, web apps, mobile apps and UI/UX design. There's no fixed price list — it depends on the scope and the workflow, so the best first step is a quick chat. Send your idea through the form and he'll reply within a day.",
+        'Oo, tumatanggap si Brian ng freelance: AI features, websites at landing pages, web apps, mobile apps at UI/UX design. Walang fixed na presyo — depende sa scope at workflow ng project, kaya pinakamaganda munang mag-usap. Ipadala mo lang ang idea mo sa form at sasagot siya within a day.'),
+      actions: [
+        { label: tl ? 'Tingnan ang Services' : 'See Services', nav: 'services' },
+        { label: tl ? 'Humingi ng quote' : 'Request a quote', nav: 'contact' },
+      ],
+      chips: tl ? ['Paano ang proseso?', 'Ano mga project niya?'] : ['How does a project work?', 'What projects have you built?'],
+    }),
+  },
+  {
+    test: (q) => has(q, 'process', 'how does (a|the) project work', 'how do you work with clients', 'proseso', 'paano (ang|yung) (proseso|takbo)', 'timeline'),
+    reply: (q, tl) => ({
+      text: say(tl,
+        'Five steps: Discovery (a quick chat about your goal, your users and what success looks like), Plan & design (scope, timeline and a design you approve), Build (progress you can open and try), Launch (live on your domain, with a walkthrough), and Support (fixes and small updates after launch).',
+        'Limang hakbang: Discovery (maikling usap tungkol sa goal mo, users mo at kung ano ang itsura ng tagumpay), Plan & design (scope, timeline at design na aaprubahan mo), Build (progress na mabubuksan at masusubukan mo), Launch (live sa domain mo, may walkthrough), at Support (fixes at maliliit na update pagkatapos ng launch).'),
+      actions: [{ label: tl ? 'Humingi ng quote' : 'Request a quote', nav: 'contact' }],
+      chips: tl ? ['Ano mga serbisyo niya?'] : ['What services do you offer?'],
+    }),
+  },
+  {
+    test: (q) => has(q, 'salary', 'compensation', 'expected pay', 'sahod', 'sweldo'),
+    reply: (q, tl) => ({
+      text: say(tl,
+        "That depends on the role, the scope and the full package, so he'd rather talk it through directly. Reach out and he'll reply within a day.",
+        'Depende iyan sa role, scope at buong package, kaya mas gusto niyang pag-usapan nang direkta. Mag-message ka lang at sasagot siya within a day.'),
       chips: tl ? ['Remote ba o onsite?', 'Paano siya makokontak?'] : ['What work modality do you prefer?', 'How can I contact Brian?'],
     }),
   },
@@ -266,7 +290,7 @@ const INTENTS = [
       text: say(tl,
         "He does his best work in hybrid and remote setups, but he's just as happy onsite — especially for the hands-on collaboration.",
         'Pinakamaganda ang trabaho niya sa hybrid at remote, pero game din siya sa onsite — lalo na kung hands-on ang collab.'),
-      chips: ['What work locations do you prefer?', 'What is your expected salary?'],
+      chips: ['What work locations do you prefer?', 'What work modality do you prefer?'],
     }),
   },
   {
@@ -518,7 +542,7 @@ const INTENTS = [
         `Email Brian at ${CONTACT.email} or call ${CONTACT.phone}. He's also on GitHub, LinkedIn, Facebook and Instagram — and he usually replies within a day.`,
         `I-email mo si Brian sa ${CONTACT.email} o tawagan sa ${CONTACT.phone}. Nasa GitHub, LinkedIn, Facebook at Instagram din siya — kadalasan sumasagot within a day.`),
       attach: { type: 'contact' },
-      chips: tl ? ['Magkano expected salary niya?', 'Remote ba o onsite?'] : ['What is your expected salary?', 'What work modality do you prefer?'],
+      chips: tl ? ['Remote ba o onsite?', 'Remote ba o onsite?'] : ['What work modality do you prefer?', 'What work modality do you prefer?'],
     }),
   },
   {

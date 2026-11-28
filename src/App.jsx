@@ -17,6 +17,7 @@ import ServicesBento from './site/ServicesBento';
 import BrandMark from './site/BrandMark';
 import Cursor from './site/Cursor';
 import NowPlaying from './site/NowPlaying';
+import { scrollToSection } from './site/scroll';
 import { armAutostart, useMusic } from './site/music';
 
 import Chatbot from './Chatbot';
@@ -35,13 +36,7 @@ import { useThemePreference } from './useThemePreference';
 
 const NO_IDS = [];
 
-const scrollToId = (id) => {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-  history.replaceState(null, '', id === 'home' ? ' ' : `#${id}`);
-};
+const scrollToId = (id) => scrollToSection(id);
 
 // which section is under the middle of the screen
 function useScrollSpy(ids) {

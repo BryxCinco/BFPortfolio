@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 
 import { Tile, Reveal, SectionHead, Chars } from './motion';
 import { SERVICES, PROCESS } from './data';
+import { scrollToSection } from './scroll';
 
 // ============================================================================
 // SERVICESBENTO.JSX — the freelance side of the portfolio: what Brian builds
@@ -22,7 +23,7 @@ const SHAPE = {
 export const requestQuote = (service) => (e) => {
   e?.preventDefault?.();
   window.dispatchEvent(new CustomEvent('bp:quote', { detail: { service } }));
-  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  scrollToSection('contact');
 };
 
 export default function ServicesBento() {
@@ -32,7 +33,7 @@ export default function ServicesBento() {
         num="02 — Services"
         title="What I"
         serif="can build."
-        aside="Open for freelance work. Every project gets a quote after a short chat, so tell me your idea and budget."
+        aside="Open for freelance work. Every project is scoped together first, so tell me your idea and we'll figure out the rest."
       />
 
       <div className="bento">
@@ -43,7 +44,6 @@ export default function ServicesBento() {
                 <span className="dot" />
                 S/{String(i + 1).padStart(2, '0')}
               </span>
-              <span>{s.price === 'Quote' ? 'Quote on request' : s.price}</span>
             </div>
             <h3 className="service-title">
               <Chars text={s.title} delay={0.1} />
