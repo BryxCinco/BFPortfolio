@@ -1640,3 +1640,8 @@ html.dark .impact { --line1: #0B0B0C; }
 @media (max-width: 767px) { .field-pair { grid-template-columns: 1fr; } }
 /* the brand never wraps onto extra lines */
 .brand-name { white-space: nowrap; }
+
+/* ---------- work: "Others" group ---------- */
+.others-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s2); margin: var(--s10) 0 var(--s3); padding-top: var(--s3); border-top: 1px solid var(--line); }
+.others-head .mark { font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.bento.others .work-tl { font-size: 0.92rem; }

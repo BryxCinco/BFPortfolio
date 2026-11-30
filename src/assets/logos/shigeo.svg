@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Shigeo Maritime Training">
+  <title>Shigeo Maritime Training</title>
+  <defs>
+    <clipPath id="crest"><circle cx="60" cy="60" r="52"/></clipPath>
+  </defs>
+  <!-- crest field -->
+  <circle cx="60" cy="60" r="52" fill="#fff"/>
+  <g clip-path="url(#crest)">
+    <!-- rising sun -->
+    <circle cx="74" cy="44" r="20" fill="#c05446"/>
+    <!-- sampan sailing toward the sun -->
+    <path d="M78 64v-18" stroke="#0b3f8f" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M79.5 48 92 64H79.5z" fill="#0b3f8f"/>
+    <path d="M68 66h28l-4 6H72z" fill="#0b3f8f"/>
+    <!-- back swell -->
+    <path d="M8 84c14-10 28-10 42-2s28 8 42 0 20-6 26-4v40H8z" fill="#4f98c2"/>
+    <!-- great wave curl with foam claws -->
+    <path d="M4 112V86c4-22 22-40 44-40 13 0 22 7 22 16 0 7-6 12-12 10 4-6-1-12-8-12-12 0-20 12-18 26 1 9 7 16 16 18H4z" fill="#0b3f8f"/>
+    <g fill="#fff">
+      <circle cx="56" cy="53" r="2.4"/><circle cx="62" cy="56" r="2"/><circle cx="66" cy="61" r="1.7"/>
+      <circle cx="49" cy="51" r="1.8"/>
+    </g>
+    <!-- seigaiha band -->
+    <g fill="none" stroke="#fff" stroke-width="1.6" opacity=".55">
+      <path d="M44 112a10 10 0 0 1 20 0M64 112a10 10 0 0 1 20 0M84 112a10 10 0 0 1 20 0M54 112a10 10 0 0 1 20 0"/>
+      <path d="M49 112a5 5 0 0 1 10 0M69 112a5 5 0 0 1 10 0M89 112a5 5 0 0 1 10 0"/>
+    </g>
+  </g>
+  <!-- crest rings -->
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#0b3f8f" stroke-width="4"/>
+  <circle cx="60" cy="60" r="56.5" fill="none" stroke="#c05446" stroke-width="1.5" stroke-dasharray="2 4"/>
+</svg>

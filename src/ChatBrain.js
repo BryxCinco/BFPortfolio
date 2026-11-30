@@ -14,7 +14,7 @@
 // ============================================================================
 
 import { websites } from './Project';
-import { WORK_LAYOUT, STATUS, SOFT_SKILLS, NOW } from './site/data';
+import { WORK_ALL as WORK_LAYOUT, STATUS, SOFT_SKILLS, NOW } from './site/data';
 import { TRACK } from './site/music';
 import { CERT_TOTAL as CERT_COUNT } from './Certifications';
 
@@ -228,7 +228,7 @@ const INTENTS = [
     test: (q) => has(q, 'hire (you|him|brian)', 'why should (we|i) hire', 'bakit (namin )?(siya|ka) (dapat )?(i-?hire|kunin)', 'dapat i-?hire'),
     reply: (q, tl) => ({
       text: say(tl,
-        'Because he ships. Seven live apps, five with LLMs doing real work inside, built end to end — from the interface people touch to the secure backend underneath. Add a 1.25 GWA, an internship at Grandline Maritime, and a habit of caring how things feel, not just whether they work.',
+        'Because he ships. Seven live apps (five with LLMs doing real work inside) plus three concept sites, built end to end — from the interface people touch to the secure backend underneath. Add a 1.25 GWA, an internship at Grandline Maritime, and a habit of caring how things feel, not just whether they work.',
         'Kasi nagsi-ship siya. Pitong live na apps, lima may LLM na talagang may silbi, gawa mula UI hanggang secure na backend. Dagdag pa ang 1.25 GWA, internship sa Grandline Maritime, at yung ugali niyang inaalala kung gaano kasarap gamitin ang app, hindi lang kung gumagana.'),
       attach: { type: 'projects' },
       chips: tl ? ['Ano tech stack niya?', 'Paano siya makokontak?'] : ['What is your tech stack?', 'How can I contact Brian?'],

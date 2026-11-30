@@ -28,56 +28,23 @@ export const STATUS = {
 
 // order + bento shape of the work grid; `tl` is the Taglish one-liner
 export const WORK_LAYOUT = [
-  {
-    name: 'TIDE',
-    status: 'updating',
-    cls: 't-7 big',
-    tone: 'yale',
-    tl: 'Coach na talagang naaalala ang linggo mo. Focus, journal at tasks, iisang lugar lang.',
-  },
-  {
-    name: 'Matchie',
-    status: 'updating',
-    cls: 't-5 tb-3 big',
-    tone: 'lav',
-    tl: 'Pagkagising mo, may shortlist ka na ng trabahong swak sa resume mo.',
-  },
-  {
-    name: 'Poopipoo',
-    status: 'completed',
-    cls: 't-4 tb-3',
-    tone: 'air',
-    tl: 'Para sa mga emergency na hindi makapaghintay. Pinakamalapit na CR, may bidet info pa.',
-  },
-  {
-    name: 'Snapzy',
-    status: 'updating',
-    cls: 't-4 tb-3',
-    tone: 'pomp',
-    tl: 'Yung libo-libong screenshot mo? Siya na ang bahalang mag-ayos.',
-  },
-  {
-    name: 'Krea',
-    status: 'updating',
-    cls: 't-4 tb-3',
-    tone: 'poly',
-    tl: '35 tools para sa files mo, pero ni isa, hindi lalabas ng device mo.',
-  },
-  {
-    name: 'Chess Fantasy',
-    status: 'completed',
-    cls: 't-6 tb-3',
-    tone: 'yale',
-    tl: 'Chess na parang arcade noong 90s. Subukan mong talunin yung CPU sa Hard Core.',
-  },
-  {
-    name: 'SweepXpress',
-    status: 'completed',
-    cls: 't-6 tb-3',
-    tone: 'lav',
-    tl: 'Capstone na naging totoong supply-chain system, may AI copilot pa si admin.',
-  },
+  { name: 'TIDE', status: 'updating', cls: 't-7 big', tone: 'yale', tl: 'Coach na talagang naaalala ang linggo mo. Focus, journal at tasks, iisang lugar lang.' },
+  { name: 'Krea', status: 'updating', cls: 't-5 big', tone: 'poly', tl: '35 tools para sa files mo, pero ni isa, hindi lalabas ng device mo.' },
+  { name: 'Poopipoo', status: 'completed', cls: 't-6 tb-3', tone: 'air', tl: 'Para sa mga emergency na hindi makapaghintay. Pinakamalapit na CR, may bidet info pa.' },
+  { name: 'Snapzy', status: 'updating', cls: 't-6 tb-3', tone: 'pomp', tl: 'Yung libo-libong screenshot mo? Siya na ang bahalang mag-ayos.' },
+  { name: 'Chess Fantasy', status: 'completed', cls: 't-6 tb-3', tone: 'yale', tl: 'Chess na parang arcade noong 90s. Subukan mong talunin yung CPU sa Hard Core.' },
+  { name: 'SweepXpress', status: 'completed', cls: 't-6 tb-3', tone: 'lav', tl: 'Capstone na naging totoong supply-chain system, may AI copilot pa si admin.' },
 ];
+
+// "Others": smaller cards under the main grid
+export const OTHERS = [
+  { name: 'Matchie', status: 'updating', cls: 't-3 tb-3', tone: 'lav', tl: 'Pagkagising mo, may shortlist ka na ng trabahong swak sa resume mo.' },
+  { name: 'Valcorsa', status: 'completed', cls: 't-3 tb-3', tone: 'yale', tl: 'Supercar site na may totoong 3D na kotse. I-scroll mo, ikaw na ang nagmamaneho.' },
+  { name: 'Hemvik', status: 'completed', cls: 't-3 tb-3', tone: 'air', tl: 'Remodeling studio site: gallery, made-to-measure cabinets at booking, kumpleto.' },
+  { name: 'Shigeo', status: 'completed', cls: 't-3 tb-3', tone: 'pomp', tl: '139 maritime courses, ukiyo-e ang dating. Hanapin mo yung kurso mo sa ilang segundo.' },
+];
+
+export const WORK_ALL = [...WORK_LAYOUT, ...OTHERS];
 
 export const FACTS = [
   ['Status', 'Fresh BSIT graduate'],
@@ -100,7 +67,7 @@ export const EXPERIENCE = [
     period: '2025 — 2026',
     role: 'Full-Stack Developer',
     company: 'Solo projects',
-    desc: 'Designed, built and shipped seven live apps from idea to deployment: TIDE, Krea, Matchie, Snapzy, SweepXpress, Poopipoo and Chess Fantasy. Five of them have LLM features inside.',
+    desc: 'Designed, built and shipped seven live apps from idea to deployment: TIDE, Krea, Matchie, Snapzy, SweepXpress, Poopipoo and Chess Fantasy. Five of them have LLM features inside. Plus three concept sites: Valcorsa, Hemvik and Shigeo.',
     skills: ['React', 'Next.js', 'Expo', 'Supabase', 'Groq', 'Gemini'],
   },
 ];

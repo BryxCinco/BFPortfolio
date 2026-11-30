@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { ArrowUpRight, Code2, Plus } from 'lucide-react';
 
 import { Tile, SectionHead, Chars } from './motion';
-import { WORK_LAYOUT, STATUS } from './data';
+import { WORK_LAYOUT, OTHERS, STATUS } from './data';
 import { websites, ProjectStyles, ProjectDetails } from '../Project';
 import { launchSite } from '../WarpHost';
 import { impactAt } from './impact';
@@ -99,7 +99,9 @@ export default function Work({ darkMode }) {
     launchSite(site.name, e);
   };
 
-  const items = WORK_LAYOUT.map((w) => ({ w, site: websites.find((s) => s.name === w.name) })).filter((x) => x.site);
+  const pick = (list) => list.map((w) => ({ w, site: websites.find((s) => s.name === w.name) })).filter((x) => x.site);
+  const items = pick(WORK_LAYOUT);
+  const others = pick(OTHERS);
 
   return (
     <section id="projects" className="sec wrap" aria-labelledby="work-title">
@@ -107,7 +109,7 @@ export default function Work({ darkMode }) {
         num="01 — Selected work"
         title="My"
         serif="creations."
-        aside="Seven live apps, five with LLMs doing real work inside. Click Live to open one, or read the case study."
+        aside="Seven live apps, five with LLMs doing real work inside, plus a few concept sites. Click Live to open one, or read the case study."
       />
       <ul className="status-legend mono" aria-label="Project status">
         {Object.entries(STATUS).map(([key, st]) => (
@@ -127,6 +129,20 @@ export default function Work({ darkMode }) {
           <WorkTile key={site.name} w={w} site={site} i={i} onDetails={setDetails} />
         ))}
       </div>
+
+      {others.length > 0 && (
+        <>
+          <div className="others-head">
+            <span className="mono mark">Others</span>
+            <span className="mono faint">{pad(others.length)} more builds</span>
+          </div>
+          <div className="bento others">
+            {others.map(({ w, site }, i) => (
+              <WorkTile key={site.name} w={w} site={site} i={items.length + i} onDetails={setDetails} />
+            ))}
+          </div>
+        </>
+      )}
 
       {/* rendered on <body> so the section's rendering containment never traps the full-screen sheet */}
       {details &&

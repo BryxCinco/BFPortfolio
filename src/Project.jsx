@@ -30,6 +30,9 @@ import snapzyLogo from './assets/logos/snapzy.png';
 import sweepXpressLogo from './assets/logos/sweepxpress.svg';
 import kreaLogo from './assets/logos/krea.svg';
 import matchieLogo from './assets/logos/matchie.png';
+import hemvikLogo from './assets/logos/hemvik.png';
+import valcorsaLogo from './assets/logos/valcorsa.svg';
+import shigeoLogo from './assets/logos/shigeo.svg';
 import AppIcon from './AppIcon';
 import SHOT_RATIOS from './assets/shots/ratios.json';
 
@@ -297,6 +300,84 @@ const websites = [
     url: 'https://matchie-one.vercel.app/',
     repo: 'https://github.com/BryxCinco/matchie',
     note: 'job hunt on autopilot',
+  },
+  {
+    name: 'Valcorsa',
+    other: true,
+    subtitle: 'Supercar Brand Concept',
+    tag: '3D Concept Site',
+    desc: 'A brand site for a fictional supercar maker, built around a real-time 3D car. Scroll and the camera drives you down a mountain pass or an autumn forest road, then into a model viewer and a configurator.',
+    highlights: [
+      'Real-time 3D car with spinning wheels and brake lights, on two roads with 360° skies',
+      'Scroll-driven camera that moves through the whole page',
+      'Four models, a model viewer and a configurator with 7 finishes and headlights',
+      'Gallery rendered from the live scene, plus About, Careers, Dealers and Contact pages',
+    ],
+    stack: ['Three.js', 'JavaScript', 'HTML', 'CSS', 'Vercel'],
+    story: {
+      challenge: 'A car brand lives or dies on how the car looks in motion, and photos alone feel flat. The goal was a site where the car is actually there, moving, on every screen size.',
+      approach: 'One Three.js scene runs the whole page: the scroll position drives the camera, the car and the road, and the same scene renders the gallery and the configurator. Validated demo forms handle the contact pages, and the site respects reduced-motion settings.',
+      result: 'Live and responsive on desktop and phone. A design study: the brand and models are fictional. Car model by Eric Chadwick (CC BY 4.0, Khronos), environments from Poly Haven (CC0).',
+      next: ['Smaller download on phones', 'More roads and times of day'],
+    },
+    image: SHOT_FILES['./assets/shots/valcorsa-d-home.jpg'],
+    logo: valcorsaLogo,
+    shots: shotsFor('valcorsa', ['home'], ['home', 'design', 'performance', 'models', 'configure']),
+    url: 'https://valcorsa.vercel.app/',
+    repo: 'https://github.com/BryxCinco/valcorsa',
+    note: 'born on track ✦',
+  },
+  {
+    name: 'Hemvik',
+    other: true,
+    subtitle: 'Design & Build Studio Concept',
+    tag: 'Business Website',
+    desc: 'A website for a demo remodeling studio: a landing page, a gallery of finished rooms, made-to-measure products with finishes, a saved list and a site-visit booking flow.',
+    highlights: [
+      'Gallery of finished rooms, filterable by room type',
+      'Made-to-measure products with finish swatches and a saved list',
+      'Booking flow for a site visit',
+      'Plain HTML, CSS and JavaScript, no build step',
+    ],
+    stack: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
+    story: {
+      challenge: 'A remodeling client needs a site that sells trust: real rooms, clear products and an easy way to book a visit, without feeling like a template.',
+      approach: 'Built from scratch in plain HTML, CSS and JavaScript, with a gallery, a product catalogue with finishes, a saved list and a booking flow, all designed for phones first.',
+      result: 'Live as a concept site. The studio is fictional, the forms are front-end demos and the photos come from Unsplash.',
+      next: ['Connect the booking form to a real inbox'],
+    },
+    image: SHOT_FILES['./assets/shots/hemvik-d-home.jpg'],
+    logo: hemvikLogo,
+    shots: shotsFor('hemvik', ['home', 'gallery', 'products'], ['home', 'gallery', 'products']),
+    url: 'https://hemvik-site.vercel.app/',
+    repo: 'https://github.com/BryxCinco/hemvik-site',
+    note: 'rooms that fit ✦',
+  },
+  {
+    name: 'Shigeo',
+    other: true,
+    subtitle: 'Maritime Training Catalog',
+    tag: 'Course Catalog',
+    desc: 'An ukiyo-e inspired course catalog for a fictional maritime training center in Manila: 139 STCW and in-house courses, a fast course finder, an enquiry shortlist and directions.',
+    highlights: [
+      '139 STCW and in-house courses in 12 categories',
+      'Course finder with search, filters, an STCW/in-house switch and sorting',
+      'Enquiry shortlist with an estimated total and a pre-filled email',
+      'Map with Google Maps and Waze directions, built to be accessible',
+    ],
+    stack: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'],
+    story: {
+      challenge: 'Seafarers need to find the right course quickly from a long list, often on a phone, and know what to send when they enquire.',
+      approach: 'A single HTML file with an ukiyo-e palette, an original crest logo and Japanese-inspired type. The finder filters all 139 courses instantly, and the shortlist turns into a pre-filled enquiry email.',
+      result: 'Live on GitHub Pages as a concept site. The training center is fictional.',
+      next: ['Course detail pages', 'A schedule calendar'],
+    },
+    image: SHOT_FILES['./assets/shots/shigeo-d-home.jpg'],
+    logo: shigeoLogo,
+    shots: shotsFor('shigeo', ['home', 'courses', 'why'], ['home', 'courses', 'why', 'booking', 'visit']),
+    url: 'https://bryxcinco.github.io/ShigeoCatalog/',
+    repo: 'https://github.com/BryxCinco/ShigeoCatalog',
+    note: 'your next voyage ✦',
   },
 ];
 
