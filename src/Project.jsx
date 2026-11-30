@@ -30,7 +30,7 @@ import snapzyLogo from './assets/logos/snapzy.png';
 import sweepXpressLogo from './assets/logos/sweepxpress.svg';
 import kreaLogo from './assets/logos/krea.svg';
 import matchieLogo from './assets/logos/matchie.png';
-import hemvikLogo from './assets/logos/hemvik.png';
+import hemvikLogo from './assets/logos/hemvik.svg';
 import valcorsaLogo from './assets/logos/valcorsa.svg';
 import shigeoLogo from './assets/logos/shigeo.svg';
 import AppIcon from './AppIcon';

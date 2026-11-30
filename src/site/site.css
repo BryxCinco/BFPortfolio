@@ -710,7 +710,7 @@
 }
 .work-body { padding: var(--pad); display: flex; flex-direction: column; gap: 1.1rem; }
 .work-head { display: flex; align-items: center; gap: 0.85rem; }
-.work-head img { width: 2.6rem; height: 2.6rem; border-radius: 6px; object-fit: cover; flex: none; background: #fff; }
+.work-head img { width: 2.6rem; height: 2.6rem; border-radius: 22.5%; object-fit: cover; flex: none; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.12); }
 .work-name { font-family: var(--f-display); font-weight: 800; font-size: clamp(1.6rem, 2.2vw, 2.15rem); letter-spacing: -0.035em; line-height: 0.95; margin: 0; }
 .work.big .work-name { font-size: clamp(2.2rem, 3.6vw, 3.6rem); }
 .work-tag { margin-top: 0.25rem; color: var(--mute); }
@@ -1145,7 +1145,7 @@ p.body { margin: 0; line-height: 1.6; color: var(--mute); font-size: 1rem; }
 .work-num { top: 0.85rem; left: 1.1rem; right: 1.1rem; font-size: 0.75rem; }
 .work-body { flex: 1; gap: 1rem; }
 .work-head { gap: 1rem; }
-.work-head img { width: 3rem; height: 3rem; border-radius: 8px; }
+.work-head img { width: 3rem; height: 3rem; }
 .work-name { font-size: clamp(1.9rem, 2.4vw, 2.5rem); }
 .work.big .work-name { font-size: clamp(2.3rem, 3.2vw, 3.4rem); }
 .work-tag { margin-top: 0.35rem; }
