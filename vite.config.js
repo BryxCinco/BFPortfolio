@@ -1,3 +1,4 @@
+import { resolve } from 'node:path'
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -20,5 +21,14 @@ export default defineConfig(({ mode }) => {
       tailwindcss(),
       { name: 'site-url', transformIndexHtml: (html) => html.replaceAll('%SITE_URL%', url) },
     ],
+    // Two pages: the portfolio at / and the black & white services card at /card/
+    build: {
+      rollupOptions: {
+        input: {
+          main: resolve(import.meta.dirname, 'index.html'),
+          card: resolve(import.meta.dirname, 'card/index.html'),
+        },
+      },
+    },
   }
 })
