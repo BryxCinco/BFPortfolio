@@ -6,7 +6,8 @@
 
 export const NAV = [
   { id: 'projects', label: 'Work' },
-  { id: 'services', label: 'Services' },
+  // Services live on their own site now: this nav item opens it in a new tab
+  { id: 'services', label: 'Services', href: 'https://bf-services.vercel.app' },
   { id: 'about', label: 'About' },
   { id: 'stacks', label: 'Stack' },
   { id: 'certificates', label: 'Certs' },
