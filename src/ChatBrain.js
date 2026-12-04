@@ -1,3 +1,4 @@
+import { SERVICES_URL } from './site/data';
 // ============================================================================
 // CHATBRAIN.JS — what the "Ask Me" assistant (brian.ai) knows and how it answers.
 // Personality: friendly, short, a little playful. It answers in Taglish when
@@ -252,7 +253,7 @@ const INTENTS = [
         "Yes, Brian takes freelance work: AI features, websites and landing pages, web apps, mobile apps and UI/UX design. There's no fixed price list — it depends on the scope and the workflow, so the best first step is a quick chat. Send your idea through the form and he'll reply within a day.",
         'Oo, tumatanggap si Brian ng freelance: AI features, websites at landing pages, web apps, mobile apps at UI/UX design. Walang fixed na presyo — depende sa scope at workflow ng project, kaya pinakamaganda munang mag-usap. Ipadala mo lang ang idea mo sa form at sasagot siya within a day.'),
       actions: [
-        { label: tl ? 'Tingnan ang Services' : 'See Services', nav: 'services' },
+        { label: tl ? 'Tingnan ang Services' : 'See Services', href: SERVICES_URL },
         { label: tl ? 'Humingi ng quote' : 'Request a quote', nav: 'contact' },
       ],
       chips: tl ? ['Paano ang proseso?', 'Ano mga project niya?'] : ['How does a project work?', 'What projects have you built?'],

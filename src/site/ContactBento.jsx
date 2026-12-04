@@ -3,7 +3,7 @@ import emailjs from '@emailjs/browser';
 import { ArrowUpRight, Send, Check } from 'lucide-react';
 
 import { Tile, Chars, Words, Scramble } from './motion';
-import { CONTACT, SOCIALS, SERVICES, TIMELINES, REACH } from './data';
+import { CONTACT, SOCIALS, SERVICES, SERVICES_URL, TIMELINES, REACH } from './data';
 
 const EMAILJS = { service: 'service_1111', template: 'template_yjvv0ch', key: 'lwxim5qaSvPtwlwxL' };
 const SILENT = new Set(['Shift', 'Control', 'Alt', 'Meta', 'CapsLock', 'Tab', 'Escape']);
@@ -72,7 +72,7 @@ export default function ContactBento({ soundEnabled, onTypeTick }) {
             <div className="tile-label mono">
               <span>
                 <span className="dot" />
-                <Scramble text="08 — Contact" />
+                <Scramble text="07 — Contact" />
               </span>
               <span>Usually replies within 24h</span>
             </div>
@@ -104,6 +104,15 @@ export default function ContactBento({ soundEnabled, onTypeTick }) {
                     Email
                   </span>
                   <strong>{CONTACT.email}</strong>
+                </span>
+                <ArrowUpRight />
+              </a>
+              <a className="contact-row" href={SERVICES_URL} target="_blank" rel="noreferrer">
+                <span>
+                  <span className="mono mute" style={{ display: 'block' }}>
+                    Services
+                  </span>
+                  <strong>See my services</strong>
                 </span>
                 <ArrowUpRight />
               </a>

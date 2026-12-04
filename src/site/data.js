@@ -6,7 +6,6 @@
 
 export const NAV = [
   { id: 'projects', label: 'Work' },
-  { id: 'services', label: 'Services' },
   { id: 'about', label: 'About' },
   { id: 'stacks', label: 'Stack' },
   { id: 'certificates', label: 'Certs' },
@@ -98,6 +97,10 @@ export const SOCIALS = [
   { name: 'LinkedIn', handle: 'Brian Francisco', url: 'https://www.linkedin.com/in/brian-francisco-419b163a4/', note: 'Work, certificates and the CV' },
   { name: 'GitHub', handle: '@BryxCinco', url: 'https://github.com/BryxCinco', note: 'Source for the apps on this page' },
 ];
+
+// The black & white services site lives in its own repo (BryxCinco/bf-services).
+// Change this if Vercel gives it a different address.
+export const SERVICES_URL = 'https://bf-services.vercel.app/';
 
 export const CONTACT = {
   email: 'bp.francisco1003@gmail.com',

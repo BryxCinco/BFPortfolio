@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Download, MessageSquare } from 'lucide-react';
 
 import { Tile, Chars, Words, Scramble, Count, useOnScreen } from './motion';
-import { ROLES, TOOLS } from './data';
+import { ROLES, TOOLS, SERVICES_URL } from './data';
 import { getPalette, cssVars } from '../theme';
 import HeroInference from '../HeroInference';
 import h1 from '../assets/hero/brian-1.webp';
@@ -181,6 +181,9 @@ export default function Hero({ darkMode, go, onAsk }) {
                 </a>
                 <a className="btn" href="#projects" onClick={go('projects')}>
                   See my work <ArrowDown />
+                </a>
+                <a className="btn" href={SERVICES_URL} target="_blank" rel="noreferrer">
+                  My services <ArrowUpRight />
                 </a>
                 <button type="button" className="text-link mono" onClick={() => onAsk()}>
                   <MessageSquare /> Ask me anything
