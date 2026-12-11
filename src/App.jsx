@@ -14,7 +14,6 @@ import CertsBento from './site/CertsBento';
 import PlayBento from './site/PlayBento';
 import ContactBento from './site/ContactBento';
 import Socials from './site/Socials';
-import ServicesBento from './site/ServicesBento';
 import BrandMark from './site/BrandMark';
 import RibbonCursor from './site/RibbonCursor';
 import NowPlaying from './site/NowPlaying';
@@ -167,7 +166,13 @@ const NavLinks = ({ active, go }) => {
   return (
     <nav ref={ref} className="nav" aria-label="Sections">
       {NAV.map((n, i) => (
-        <a key={n.id} data-id={n.id} href={`#${n.id}`} onClick={go(n.id)} aria-current={active === n.id}>
+        <a
+          key={n.id}
+          data-id={n.id}
+          {...(n.href
+            ? { href: n.href, target: '_blank', rel: 'noopener noreferrer' }
+            : { href: `#${n.id}`, onClick: go(n.id), 'aria-current': active === n.id })}
+        >
           <sup>0{i + 1}</sup>
           {n.label}
         </a>
@@ -229,7 +234,7 @@ function App() {
   // so the record player (and Spotify) can load while the greetings still run
   const { status: musicStatus } = useMusic();
   const ready = !showIntro || introOpening || musicStatus !== 'idle';
-  const ids = useRef(['home', ...NAV.map((n) => n.id)]).current;
+  const ids = useRef(['home', ...NAV.filter((n) => !n.href).map((n) => n.id)]).current;
   const active = useScrollSpy(ready ? ids : NO_IDS);
   useScrollProgress(progressRef);
 
@@ -310,7 +315,14 @@ function App() {
             </div>
             <nav aria-label="Sections">
               {NAV.map((n, i) => (
-                <a key={n.id} href={`#${n.id}`} onClick={go(n.id)} style={{ '--i': i }} tabIndex={sheet ? 0 : -1}>
+                <a
+                  key={n.id}
+                  {...(n.href
+                    ? { href: n.href, target: '_blank', rel: 'noopener noreferrer', onClick: () => setSheet(false) }
+                    : { href: `#${n.id}`, onClick: go(n.id) })}
+                  style={{ '--i': i }}
+                  tabIndex={sheet ? 0 : -1}
+                >
                   {n.label}
                   <span className="mono">0{i + 1}</span>
                 </a>
@@ -342,7 +354,6 @@ function App() {
           <main>
             <Hero darkMode={darkMode} go={go} onAsk={ask} />
             <Work darkMode={darkMode} />
-            <ServicesBento />
             <AboutBento onPreview={setPreview} />
             <StackBento />
             <CertsBento onPreview={setPreview} />
