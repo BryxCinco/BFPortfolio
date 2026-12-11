@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import RoboCat from './RoboCat';
+import { speakLine } from './voice';
 
 // ============================================================================
 // BUDDY — the floating robo-cat. Tap it to open brian.ai; grab it to drag it
@@ -10,56 +11,34 @@ import RoboCat from './RoboCat';
 // ============================================================================
 
 const LINES = {
-  grab: ["Hey! You're tickling me!", 'Wheee!', 'Whoa, where are we going?', 'Up, up and away!'],
-  fast: ['Hey, stop that!', 'Too fast, too fast!', 'Slow down!'],
-  dizzy: ["I'm getting dizzy…", 'Everything is spinning!'],
-  bonk: ['Ouch!', 'Bonk!', 'Oof!'],
-  land: ['Phew! Safe landing.', 'Again! Again!', 'Nice throw!', 'I like it here.'],
-  drop: ['Thanks for the ride!', 'Hehe, that was fun!'],
-  pet: ['Purrr… beep.', 'Hehe, that tickles.', 'More head pats, please.'],
-  wake: ['Huh? I was not sleeping!', "I'm up, I'm up!"],
-  poof: ['You popped a cloud!', 'Poof! Do it again.', 'That cloud had a family…', 'Cloud popper!'],
-  planet: ['Careful with the planets!', 'Nice orbit!', 'Fling another one!'],
+  grab: ['Hihi! Where are you taking me?', 'Wheee! Higher, higher!', 'Hoy! Put me down… actually no, keep going!', 'Kidnapped! Help! Hehe.'],
+  fast: ['Hoy! Not so fast!', 'Ay ay ay, slow down!', 'My ears are flapping!', 'Speed limit, please!'],
+  dizzy: ['Everything is spinning… wheee…', 'I see three of you now. Hi, all three!', 'Ay, my head! So dizzy!'],
+  bonk: ['Ouch! My helmet!', 'Bonk! Hehe.', 'Aray!', 'Oof! Who put a wall there?'],
+  land: ['Ta-da! Perfect landing!', 'Again! Again! Pretty please?', 'Ten out of ten throw!', 'Ooh, nice spot. I live here now.'],
+  drop: ['That was so fun! One more?', 'Hehe, best ride ever!', 'Okay, my turn to drive!'],
+  pet: ['Purrr… beep boop.', 'Hehe, stop, that tickles!', 'More head pats, please!', 'Aww, you like me?'],
+  wake: ['Huh? I was not sleeping! Just resting my LEDs.', 'I’m up, I’m up! Hi!', 'Five more minutes… kidding! Hi!'],
+  poof: ['Hoy! You popped a cloud!', 'Poof! Do it again, do it again!', 'Bye bye, cloud! Hehe.', 'Cloud popper! I’m telling Brian.'],
+  planet: ['Careful! That’s a whole planet!', 'Wheee, look at it go!', 'Fling another one! Hehe.', 'Ooh, nice orbit!'],
 };
 
 // what it says the first time each section scrolls into view
 const SECTION_LINES = {
-  projects: 'These are the apps Brian shipped. Tap one!',
-  services: 'Need a website or app? This part is for you.',
-  about: "This is the human who built me.",
-  stacks: 'His toolbox. Mostly JavaScript.',
-  certificates: 'So many certificates…',
-  play: 'Games! Try to beat the typing test.',
-  socials: 'Say hi on socials.',
-  contact: 'Send him a message here.',
+  projects: 'Ooh, Brian’s apps! Tap one, tap one!',
+  about: 'This is the human who built me. Cute, right?',
+  stacks: 'His toolbox! Mostly JavaScript. Hehe.',
+  certificates: 'So many certificates! Show-off.',
+  play: 'Games! Bet you can’t beat the typing test.',
+  socials: 'Say hi to him! He’s friendly, I promise.',
+  contact: 'Psst… send him a message. Go on!',
 };
 
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
-const VOICE_KEY = 'bp_chat_voice';
 const POS_KEY = 'bp-buddy-pos';
 const SLEEP_MS = 25000;
 
 const sizeFor = () => (window.innerWidth <= 640 ? 72 : 92);
-
-// short, high voice for reactions; only when the chat's voice is on
-const speak = (text, { onStart, onEnd }) => {
-  try {
-    if (!('speechSynthesis' in window) || localStorage.getItem(VOICE_KEY) === 'false') return;
-    const synth = window.speechSynthesis;
-    synth.cancel();
-    const u = new SpeechSynthesisUtterance(text.replace(/[…]/g, '.'));
-    const voice = synth.getVoices().find((v) => /^en/i.test(v.lang));
-    if (voice) u.voice = voice;
-    u.rate = 1.12;
-    u.pitch = 1.8;
-    u.onstart = onStart;
-    u.onend = onEnd;
-    u.onerror = onEnd;
-    synth.speak(u);
-  } catch {
-    /* speech is a nice-to-have */
-  }
-};
 
 export default function Buddy({ onOpen }) {
   const btn = useRef(null);
@@ -106,7 +85,8 @@ export default function Buddy({ onOpen }) {
     setAsleep(false);
     setLine(text);
     setMood(nextMood);
-    if (voice) speak(text, { onStart: () => setTalking(true), onEnd: () => setTalking(false) });
+    // same female voice as the chat (chat/voice.js); only when voice is on
+    if (voice) speakLine(text, { onStart: () => setTalking(true), onEnd: () => setTalking(false) });
   };
   const sayRef = useRef(say);
   sayRef.current = say;
