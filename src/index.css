@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Gabarito", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
-  --font-montserrat: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-montserrat: "Gabarito", ui-sans-serif, system-ui, sans-serif;
   --font-weight-black: 800;
   --animate-infinite-scroll: infinite-scroll 40s linear infinite;
 
@@ -21,8 +21,8 @@
     html { font-size: clamp(16px, calc(100vw / 112.5), 19px); }
   }
 
-  html { color-scheme: light; background: #EEEFF3; color: #0B0B0C; }
-  html.dark { color-scheme: dark; background: #05070C; color: #F4F4F2; }
+  html { color-scheme: light; background: #E8EDFF; color: #1A1650; }
+  html.dark { color-scheme: dark; background: #14103F; color: #FFF6EA; }
 
   body {
     margin: 0;
@@ -37,10 +37,10 @@
 /* SCROLLBAR */
 ::-webkit-scrollbar { width: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(15, 73, 154, 0.4); }
-::-webkit-scrollbar-thumb:hover { background: #0F499A; }
-html.dark ::-webkit-scrollbar-thumb { background: rgba(221, 188, 235, 0.28); }
-html.dark ::-webkit-scrollbar-thumb:hover { background: #DDBCEB; }
+::-webkit-scrollbar-thumb { background: rgba(47, 91, 234, 0.45); }
+::-webkit-scrollbar-thumb:hover { background: #2F5BEA; }
+html.dark ::-webkit-scrollbar-thumb { background: rgba(255, 194, 58, 0.4); }
+html.dark ::-webkit-scrollbar-thumb:hover { background: #FFC23A; }
 
 /* small drop-down pop (menus) */
 @keyframes nav-pop {

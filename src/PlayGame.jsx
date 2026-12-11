@@ -147,7 +147,7 @@ export const PlayGameTrigger = ({ darkMode, onClick, className = '' }) => {
   const isDesktop = useIsDesktopOnly();
   if (!isDesktop) return null;
 
-  const accent = darkMode ? '#DDBCEB' : '#0F499A';
+  const accent = darkMode ? '#FFC23A' : '#2F5BEA';
 
   return (
     <button

@@ -1,16 +1,24 @@
 // ============================================================================
 // THEME — one palette per mode, exposed to page markup as CSS variables.
-// Palette: Yale #0E356C · Polynesian #0F499A · Air superiority #76A4C2
-//          Pink lavender #DDBCEB · Pomp and power #8D6FA0
-// Text stays black / white; the palette carries accents and surfaces.
+// "Paper-cut sky": layered waves of cobalt, sky, tangerine, sunflower and
+// coral over a deep indigo night. Text is indigo on light, cloud on dark.
 // ============================================================================
 
 export const PALETTE = {
-  yale: '#0E356C',
-  poly: '#0F499A',
-  air: '#76A4C2',
-  lav: '#DDBCEB',
-  pomp: '#8D6FA0',
+  night: '#1A1650',
+  cobalt: '#2F5BEA',
+  sky: '#7CC6F2',
+  tangerine: '#FF8A1E',
+  sun: '#FFC23A',
+  coral: '#FF5C8A',
+  grape: '#7B4FD6',
+  cloud: '#FFF6EA',
+  // old names, still read by a few components
+  yale: '#1A1650',
+  poly: '#2F5BEA',
+  air: '#7CC6F2',
+  lav: '#FFC23A',
+  pomp: '#FF5C8A',
 };
 
 export const rgba = (hex, a) => {
@@ -21,34 +29,34 @@ export const rgba = (hex, a) => {
 export const getPalette = (darkMode) =>
   darkMode
     ? {
-        acc: '#A9C9E0',
-        accHi: '#DDBCEB',
-        acc2: '#DDBCEB',
-        accInk: '#05070C',
-        ink: '#F4F4F2',
-        surface: 'rgba(255,255,255,0.035)',
-        surfaceStrong: 'rgba(255,255,255,0.07)',
-        line: 'rgba(255,255,255,0.10)',
-        warpBg: '#05070C',
-        stars: ['#DDBCEB', '#76A4C2', '#FFFFFF', '#8D6FA0', '#0F499A'],
+        acc: '#FFC23A',
+        accHi: '#FF8A1E',
+        acc2: '#FF5C8A',
+        accInk: '#1A1650',
+        ink: '#FFF6EA',
+        surface: 'rgba(255,255,255,0.05)',
+        surfaceStrong: 'rgba(255,255,255,0.09)',
+        line: 'rgba(255,246,234,0.14)',
+        warpBg: '#14103F',
+        stars: ['#FFC23A', '#FF8A1E', '#FF5C8A', '#7CC6F2', '#FFF6EA'],
       }
     : {
-        acc: '#0F499A',
-        accHi: '#76A4C2',
-        acc2: '#8D6FA0',
+        acc: '#2F5BEA',
+        accHi: '#FF8A1E',
+        acc2: '#FF5C8A',
         accInk: '#FFFFFF',
-        ink: '#0B0B0C',
-        surface: 'rgba(255,255,255,0.7)',
-        surfaceStrong: 'rgba(255,255,255,0.9)',
-        line: 'rgba(11,11,12,0.12)',
-        warpBg: '#EEEFF3',
-        stars: ['#0F499A', '#76A4C2', '#8D6FA0', '#0E356C', '#DDBCEB'],
+        ink: '#1A1650',
+        surface: 'rgba(255,255,255,0.75)',
+        surfaceStrong: 'rgba(255,255,255,0.95)',
+        line: 'rgba(26,22,80,0.14)',
+        warpBg: '#E8EDFF',
+        stars: ['#2F5BEA', '#FF8A1E', '#FF5C8A', '#FFC23A', '#7CC6F2'],
       };
 
 export const cssVars = (p) => ({
   '--acc': p.acc,
-  '--acc-soft': rgba(p.acc, 0.12),
-  '--acc-line': rgba(p.acc, 0.32),
+  '--acc-soft': rgba(p.acc, 0.14),
+  '--acc-line': rgba(p.acc, 0.4),
   '--acc-glow': rgba(p.acc, 0.45),
   '--acc-hi': p.accHi,
   '--acc2': p.acc2,

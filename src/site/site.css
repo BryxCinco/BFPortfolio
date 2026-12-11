@@ -7,13 +7,13 @@
    ========================================================================== */
 
 .site {
-  --yale: #0E356C;
-  --poly: #0F499A;
-  --air: #76A4C2;
-  --lav: #DDBCEB;
-  --pomp: #8D6FA0;
+  --yale: #1A1650;
+  --poly: #2F5BEA;
+  --air: #7CC6F2;
+  --lav: #FFC23A;
+  --pomp: #FF5C8A;
 
-  --bg: #EEEFF3;
+  --bg: #E8EDFF;
   --tile: #F9F9FA;
   --tile-2: #E5E7ED;
   --ink: #0B0B0C;
@@ -22,7 +22,7 @@
   --line: rgba(11, 11, 12, 0.11);
   --line-2: rgba(11, 11, 12, 0.22);
   --mark: var(--poly);
-  --spot: rgba(15, 73, 154, 0.07);
+  --spot: rgba(47, 91, 234, 0.07);
 
   --f-display: "Cabinet Grotesk", "Geist", ui-sans-serif, system-ui, sans-serif;
   --f-serif: "Instrument Serif", ui-serif, Georgia, serif;
@@ -46,7 +46,7 @@
 }
 
 .site.is-dark {
-  --bg: #05070C;
+  --bg: #14103F;
   --tile: #0A0E16;
   --tile-2: #121826;
   --ink: #F4F4F2;
@@ -55,7 +55,7 @@
   --line: rgba(255, 255, 255, 0.085);
   --line-2: rgba(255, 255, 255, 0.18);
   --mark: var(--lav);
-  --spot: rgba(221, 188, 235, 0.07);
+  --spot: rgba(255, 194, 58, 0.07);
 }
 
 .site ::selection { background: var(--lav); color: #0B0B0C; }
@@ -220,7 +220,7 @@
 .tile-label .dot { display: inline-block; width: 6px; height: 6px; background: var(--mark); margin-right: 0.55rem; vertical-align: 1px; }
 
 /* palette surfaces. Text on them is strictly black or white. */
-.tile.on-yale { background: var(--yale); border-color: transparent; color: #fff; --mute: rgba(255,255,255,0.76); --faint: rgba(255,255,255,0.64); --line-2: rgba(255,255,255,0.3); --mark: var(--lav); --spot: rgba(221,188,235,0.14); }
+.tile.on-yale { background: var(--yale); border-color: transparent; color: #fff; --mute: rgba(255,255,255,0.76); --faint: rgba(255,255,255,0.64); --line-2: rgba(255,255,255,0.3); --mark: var(--lav); --spot: rgba(255, 194, 58,0.14); }
 .tile.on-poly { background: var(--poly); border-color: transparent; color: #fff; --mute: rgba(255,255,255,0.8); --faint: rgba(255,255,255,0.7); --line-2: rgba(255,255,255,0.32); --mark: var(--lav); --spot: rgba(255,255,255,0.1); }
 .tile.on-air  { background: var(--air);  border-color: transparent; color: #0B0B0C; --mute: rgba(11,11,12,0.86); --faint: rgba(11,11,12,0.8); --line-2: rgba(11,11,12,0.28); --mark: #0B0B0C; --spot: rgba(255,255,255,0.22); }
 .tile.on-lav  { background: var(--lav);  border-color: transparent; color: #0B0B0C; --mute: rgba(11,11,12,0.8); --faint: rgba(11,11,12,0.72); --line-2: rgba(11,11,12,0.26); --mark: var(--yale); --spot: rgba(255,255,255,0.3); }
@@ -1024,7 +1024,7 @@ p.body { margin: 0; line-height: 1.6; color: var(--mute); font-size: 1rem; }
 .gh-card strong { font-size: 1rem; }
 .gh-card .mono { color: rgba(11, 11, 12, 0.72); font-size: 0.75rem; text-transform: none; }
 .gh-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2px; width: 100%; margin: 0.8rem 0; }
-.gh-grid i { aspect-ratio: 1; border-radius: 1px; background: #0F499A; }
+.gh-grid i { aspect-ratio: 1; border-radius: 1px; background: #2F5BEA; }
 @media (max-width: 639px) { .phone { width: min(100%, 13rem); } }
 
 /* ---------- responsive ----------
@@ -1323,8 +1323,8 @@ html { -webkit-text-size-adjust: 100%; }
 html.cursor-on, html.cursor-on * { cursor: none !important; }
 html.cursor-on :is(input, textarea, [contenteditable="true"]) { cursor: text !important; }
 
-.hud-cursor { --c: #0F499A; --c-ink: #fff; --halo: rgba(255, 255, 255, 0.9); position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; }
-html.dark .hud-cursor { --c: #DDBCEB; --c-ink: #0B0B0C; --halo: rgba(5, 7, 12, 0.9); }
+.hud-cursor { --c: #2F5BEA; --c-ink: #fff; --halo: rgba(255, 255, 255, 0.9); position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; }
+html.dark .hud-cursor { --c: #FFC23A; --c-ink: #0B0B0C; --halo: rgba(5, 7, 12, 0.9); }
 
 .hud-dot { position: fixed; left: 0; top: 0; width: 0; height: 0; will-change: transform; transition: opacity 0.2s ease; }
 .hud-dot::before {
@@ -1585,9 +1585,9 @@ html.dark .impact { --line1: #0B0B0C; }
 }
 .status-pill-sm i, .status-legend i { position: relative; width: 8px; height: 8px; border-radius: 50%; flex: none; }
 .is-completed i { background: #1F8A52; }
-.is-updating i { background: #0F499A; }
-.is-in-progress i { background: transparent; box-shadow: inset 0 0 0 2px #8D6FA0; }
-.site.is-dark .status-legend .is-updating i { background: #76A4C2; }
+.is-updating i { background: #2F5BEA; }
+.is-in-progress i { background: transparent; box-shadow: inset 0 0 0 2px #FF5C8A; }
+.site.is-dark .status-legend .is-updating i { background: #7CC6F2; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .is-updating i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: ping 1.8s ease-out infinite; }
 }
