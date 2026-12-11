@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 
 import { Tile, SectionHead, Words, Chars } from './motion';
 import { FACTS, EXPERIENCE, TIMELINE, ACHIEVEMENTS, NOW, SOFT_SKILLS } from './data';
@@ -18,7 +18,32 @@ const PHOTOS = [brian2, brian3, brian4, brian5, brian6];
 // small webp copies for the strip; the lightbox still opens the full photo
 const THUMBS = [t2, t3, t4, t5, t6];
 
+// Fetch the strip's photos once the page has settled, so they are already
+// there when someone scrolls down. Left to lazy loading alone, a quick
+// scroll showed the tile before its photos arrived, as empty frames.
+const useWarmThumbs = () => {
+  useEffect(() => {
+    let idle = 0;
+    const warm = () => {
+      THUMBS.forEach((src) => {
+        const im = new Image();
+        im.decoding = 'async';
+        im.src = src;
+      });
+    };
+    const t = setTimeout(() => {
+      if ('requestIdleCallback' in window) idle = window.requestIdleCallback(warm, { timeout: 2000 });
+      else warm();
+    }, 1500);
+    return () => {
+      clearTimeout(t);
+      if (idle) window.cancelIdleCallback?.(idle);
+    };
+  }, []);
+};
+
 export default function AboutBento({ onPreview }) {
+  useWarmThumbs();
   return (
     <section id="about" className="sec wrap" aria-label="About">
       <SectionHead num="03 — About" title="The short" serif="version." aside="Four years of BSIT, one internship, a lot of late nights. Here is the gist." />
