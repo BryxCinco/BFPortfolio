@@ -1,43 +1,27 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, Download, MessageCircle } from 'lucide-react';
 
-import { Chars, Words, Scramble, Count, Reveal, useOnScreen } from './motion';
+import { Chars, Words, Scramble, Count, Reveal } from './motion';
 import { ROLES, TOOLS } from './data';
 import WaveSky from './WaveSky';
-import h1 from '../assets/hero/brian-service.webp';
-import h2 from '../assets/hero/brian-2.webp';
-import h3 from '../assets/hero/brian-3.webp';
-import h4 from '../assets/hero/brian-4.webp';
-import h5 from '../assets/hero/brian-5.webp';
-import h6 from '../assets/hero/brian-6.webp';
+import photo from '../assets/hero/brian-service.webp';
 import brianCV from '../assets/Brian_Paul_Francisco_CV.pdf';
 
 // ============================================================================
 // HERO — the painting (WaveSky) fills the screen. The name sits in its dark
 // swirl; Brian's photo is the sun of the picture, a 3D disc that tilts under
-// the pointer and changes photo on tap, with three facts orbiting it.
+// the pointer, with three facts orbiting it.
 // ============================================================================
 
-// each photo with where the face is (fx, fy as fractions of the image), the
-// image's width / height, and how far to zoom so the face fills the disc
-const PHOTOS = [
-  { src: h1, a: 1, fx: 0.53, fy: 0.44, z: 1.15 },
-  { src: h2, a: 0.75, fx: 0.53, fy: 0.52, z: 1.7 },
-  { src: h3, a: 0.75, fx: 0.53, fy: 0.34, z: 2.1 },
-  { src: h4, a: 0.75, fx: 0.53, fy: 0.47, z: 1.55 },
-  { src: h5, a: 0.75, fx: 0.52, fy: 0.53, z: 1.3 },
-  { src: h6, a: 1.333, fx: 0.65, fy: 0.45, z: 1.6 },
-];
-
-// size and place the image (in % of the square disc) so the face sits in the
-// middle, without ever showing an empty edge
+// the photo, framed so the face sits in the middle of the disc:
+// the image is zoomed (z) and shifted so the face point (fx, fy) is centred
+const PHOTO = { a: 1, fx: 0.53, fy: 0.44, z: 1.15 };
 const frame = ({ a, fx, fy, z }) => {
   const w = z * 100 * (a >= 1 ? a : 1);
   const h = z * 100 * (a >= 1 ? 1 : 1 / a);
   const clamp = (v, size) => Math.min(0, Math.max(100 - size, v));
   return { width: `${w}%`, height: `${h}%`, left: `${clamp(50 - fx * w, w)}%`, top: `${clamp(50 - fy * h, h)}%` };
 };
-const SLIDE_MS = 4500;
 
 const useManilaClock = () => {
   const read = () => {
@@ -57,38 +41,9 @@ const useManilaClock = () => {
 const Sun = () => {
   const box = useRef(null);
   const disc = useRef(null);
-  const visible = useOnScreen(box);
-  const [i, setI] = useState(0);
-  const [prev, setPrev] = useState(-1);
-  const [tick, setTick] = useState(0);
   const clock = useManilaClock();
   const hour = Number(clock.h);
   const awake = hour >= 8 && hour < 24;
-
-  useEffect(() => {
-    const t = setTimeout(() => {
-      PHOTOS.slice(1).forEach(({ src }) => {
-        const im = new Image();
-        im.src = src;
-      });
-    }, 2500);
-    return () => clearTimeout(t);
-  }, []);
-
-  useEffect(() => {
-    if (!visible) return undefined;
-    const id = setTimeout(() => {
-      setPrev(i);
-      setI((n) => (n + 1) % PHOTOS.length);
-    }, SLIDE_MS);
-    return () => clearTimeout(id);
-  }, [i, tick, visible]);
-
-  const next = () => {
-    setPrev(i);
-    setI((n) => (n + 1) % PHOTOS.length);
-    setTick((t) => t + 1);
-  };
 
   // the disc leans toward the pointer and a glare follows it
   const lean = (e) => {
@@ -112,23 +67,18 @@ const Sun = () => {
       <span className="sun-ring" aria-hidden="true" />
 
       <div ref={disc} className="sun-disc">
-        <button type="button" className="sun-photo" onClick={next} aria-label="Show the next photo of Brian">
-          {PHOTOS.map((ph, k) => (
-            <img
-              key={ph.src}
-              src={ph.src}
-              style={frame(ph)}
-              alt={k === i ? 'Photo of Brian Paul Francisco' : ''}
-              aria-hidden={k !== i}
-              className={`slide ${k === i ? 'on' : k === prev ? 'was' : ''}`}
-              draggable={false}
-              decoding={k === 0 ? 'sync' : 'async'}
-              fetchpriority={k === 0 ? 'high' : 'low'}
-              loading={k === 0 ? 'eager' : 'lazy'}
-            />
-          ))}
+        <div className="sun-photo">
+          <img
+            src={photo}
+            style={frame(PHOTO)}
+            alt="Photo of Brian Paul Francisco"
+            className="slide on"
+            draggable={false}
+            decoding="sync"
+            fetchpriority="high"
+          />
           <span className="sun-glare" aria-hidden="true" />
-        </button>
+        </div>
       </div>
 
       <div className="orbit" role="list" aria-label="Quick facts">
@@ -158,9 +108,6 @@ const Sun = () => {
         </div>
       </div>
 
-      <p className="sun-tip" aria-hidden="true">
-        Tap me for another photo
-      </p>
     </div>
   );
 };
