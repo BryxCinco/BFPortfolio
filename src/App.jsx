@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from
 import { ChevronDown, Gamepad2, Keyboard, Layers, Menu, MessageSquare, MonitorSmartphone, Moon, Sun, Volume2, VolumeX, X, ArrowUp, ArrowUpRight } from 'lucide-react';
 
 import './site/site.css';
+import './site/wave.css';
 import { NAV, SOCIALS } from './site/data';
 import { Chars, Reveal } from './site/motion';
 import { useThemeTransition } from './site/useThemeTransition';
@@ -15,12 +16,13 @@ import ContactBento from './site/ContactBento';
 import Socials from './site/Socials';
 import ServicesBento from './site/ServicesBento';
 import BrandMark from './site/BrandMark';
-import Cursor from './site/Cursor';
+import RibbonCursor from './site/RibbonCursor';
 import NowPlaying from './site/NowPlaying';
 import { scrollToSection } from './site/scroll';
 import { armAutostart, useMusic } from './site/music';
 
 import Chatbot from './Chatbot';
+import Buddy from './chat/Buddy';
 import TypingTest from './TypingTest';
 import PlayGame from './PlayGame';
 import WarpHost from './WarpHost';
@@ -274,7 +276,7 @@ function App() {
                 <BrandMark className="brand-mark" height={34} />
                 <span className="brand-name">
                   Brian Francisco
-                  <small>Full-stack · LLM</small>
+                  <small>Full-stack and LLM apps</small>
                 </span>
               </a>
 
@@ -406,7 +408,8 @@ function App() {
           )}
 
           <NowPlaying />
-          <Cursor />
+          <Buddy onOpen={() => ask()} />
+          <RibbonCursor />
           <WarpHost darkMode={darkMode} />
           <Chatbot ref={chatbotRef} darkMode={darkMode} soundEnabled={soundEnabled} onTypeTick={playClick} onNavigate={navigate} />
           <TypingTest ref={typingRef} darkMode={darkMode} soundEnabled={soundEnabled} onKeyPress={playClick} />
