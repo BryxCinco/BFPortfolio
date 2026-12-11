@@ -66,7 +66,7 @@ const stackCategories = [
     id: 'design',
     title: 'Design & Motion',
     subtitle: 'Visual, video & prototyping tools',
-    color: '#8D6FA0',
+    color: '#FF5C8A',
     Icon: Palette,
     items: [
       { name: 'Canva', logo: DEVICON('canva') },
@@ -81,7 +81,7 @@ const stackCategories = [
     id: 'ai',
     title: 'AI Collaborators',
     subtitle: 'Models & assistants in the daily loop',
-    color: '#8D6FA0',
+    color: '#FF5C8A',
     Icon: Sparkles,
     items: [
       { name: 'Claude', logo: SIMPLE('claude', 'D97757') },
@@ -99,7 +99,7 @@ const stackCategories = [
     id: 'backend',
     title: 'Backend & Data',
     subtitle: 'Servers, APIs, databases & realtime',
-    color: '#76A4C2',
+    color: '#7CC6F2',
     Icon: Server,
     items: [
       { name: 'Node.js', logo: DEVICON('nodejs'), usedIn: ['TIDE', PORTFOLIO] },
@@ -711,8 +711,8 @@ const TechTree = ({ darkMode, reduced }) => {
               <stop offset="100%" stopColor={bark[1]} />
             </linearGradient>
             <radialGradient id={`sc-ground-${layoutKey}`} cx="50%" cy="0%" r="60%">
-              <stop offset="0%" stopColor={darkMode ? '#DDBCEB' : '#5fc285'} stopOpacity={darkMode ? 0.35 : 0.7} />
-              <stop offset="100%" stopColor={darkMode ? '#DDBCEB' : '#5fc285'} stopOpacity="0" />
+              <stop offset="0%" stopColor={darkMode ? '#FFC23A' : '#5fc285'} stopOpacity={darkMode ? 0.35 : 0.7} />
+              <stop offset="100%" stopColor={darkMode ? '#FFC23A' : '#5fc285'} stopOpacity="0" />
             </radialGradient>
           </defs>
           <ellipse cx={L.trunkX} cy={L.groundY + 10} rx={L.w * 0.32} ry="34" fill={`url(#sc-ground-${layoutKey})`} />

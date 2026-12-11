@@ -15,7 +15,6 @@ import {
   Layers,
   Award,
   User,
-  Sparkles,
   BookOpen,
   Activity,
   HeartHandshake,
@@ -27,6 +26,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { getPalette, cssVars } from './theme';
 import { getReply, CONTACT } from './ChatBrain';
 import AppIcon from './AppIcon';
+import RoboCat, { MiniCat } from './chat/RoboCat';
 import { launchSite } from './WarpHost';
 import { websites } from './Project';
 import { stackCategories } from './Stacks';
@@ -308,32 +308,19 @@ const ChatStyles = () => (
   `}</style>
 );
 
-// the assistant's face: a spinning gradient orb that reacts to its state
-const Orb = ({ state = 'idle', size = 40 }) => (
-  <span className="relative inline-flex shrink-0" style={{ width: size, height: size }}>
-    {(state === 'speaking' || state === 'listening') && (
-      <span className="cb-ring absolute inset-0 rounded-full" style={{ background: state === 'listening' ? '#F43F5E' : 'var(--acc)' }} />
-    )}
-    <span
-      className={`absolute inset-0 rounded-full ${state === 'thinking' ? 'cb-orb-fast' : 'cb-orb-spin'}`}
-      style={{ background: 'conic-gradient(from 0deg, var(--acc), var(--acc2), #8D6FA0, var(--acc))' }}
-    />
-    <span
-      className={`absolute inset-[3px] rounded-full flex items-center justify-center ${state === 'thinking' ? 'cb-breathe' : ''}`}
-      style={{ background: 'var(--orb-core)' }}
-    >
-      {state === 'speaking' ? (
-        <span className="flex items-center gap-[2px] h-1/2">
-          {[0, 0.15, 0.3, 0.1].map((d, i) => (
-            <span key={i} className="cb-bar w-[3px] h-full rounded-full" style={{ background: 'var(--acc)', animationDelay: `${d}s` }} />
-          ))}
-        </span>
-      ) : (
-        <Sparkles size={size * 0.42} className="text-[color:var(--acc)]" />
-      )}
+// the assistant's face: the robo-cat, whose expression follows the chat state.
+// Small sizes (message avatars) use the still mini version.
+const ORB_MOOD = { idle: 'idle', thinking: 'think', speaking: 'happy', listening: 'surprised', hello: 'wave' };
+const Orb = ({ state = 'idle', size = 40 }) =>
+  size <= 34 ? (
+    <span className={`cb-mini inline-flex shrink-0 ${state === 'thinking' ? 'cb-breathe' : ''}`} style={{ width: size, height: size }}>
+      <MiniCat size={size} />
     </span>
-  </span>
-);
+  ) : (
+    <span className="cb-cat inline-flex shrink-0" style={{ width: size, height: size }}>
+      <RoboCat size={size} mood={ORB_MOOD[state] || 'idle'} talking={state === 'speaking'} />
+    </span>
+  );
 
 // ============================================================================
 // RICH CARDS
@@ -836,7 +823,7 @@ const Chatbot = forwardRef(({ darkMode, soundEnabled = true, onTypeTick, onNavig
 
   const vars = {
     ...cssVars(p),
-    '--card': darkMode ? 'rgba(255,255,255,0.05)' : '#FFFFFF',
+    '--card': darkMode ? '#221C63' : '#FFFFFF',
     '--orb-core': darkMode ? '#141424' : '#FFFFFF',
   };
 
@@ -850,19 +837,19 @@ const Chatbot = forwardRef(({ darkMode, soundEnabled = true, onTypeTick, onNavig
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25, ease: 'easeOut' }}
           className="fixed inset-0 z-[1000] flex flex-col font-sans"
-          style={{ ...vars, background: darkMode ? '#0E0E1A' : '#FFFDF6', color: p.ink }}
+          style={{ ...vars, background: darkMode ? '#14103F' : '#E8EDFF', color: p.ink }}
         >
           <ChatStyles />
           {/* soft backdrop glow */}
           <div
             className="pointer-events-none absolute inset-0"
-            style={{ background: `radial-gradient(60% 50% at 50% 0%, ${darkMode ? 'rgba(221,188,235,0.08)' : 'rgba(15,73,154,0.07)'}, transparent 70%)` }}
+            style={{ background: `radial-gradient(60% 50% at 50% 0%, ${darkMode ? 'rgba(255, 194, 58,0.08)' : 'rgba(47, 91, 234,0.07)'}, transparent 70%)` }}
           />
 
           {/* header */}
           <div className="relative shrink-0 border-b border-[color:var(--line)]" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
             <div className="max-w-3xl mx-auto w-full flex items-center gap-3 px-4 sm:px-6 py-3 sm:py-4">
-              <Orb state={orbState} size={42} />
+              <Orb state={orbState} size={58} />
               <div className="min-w-0 flex-1">
                 <p className="text-base sm:text-lg font-black leading-tight truncate">brian.ai</p>
                 <p className="flex items-center gap-1.5 text-xs font-bold opacity-60">
@@ -912,7 +899,7 @@ const Chatbot = forwardRef(({ darkMode, soundEnabled = true, onTypeTick, onNavig
               {messages.length === 0 && !isWaiting && (
                 <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col gap-6 my-auto">
                   <div className="flex flex-col items-center text-center gap-4">
-                    <Orb state="idle" size={72} />
+                    <Orb state="hello" size={150} />
                     <p className="text-3xl sm:text-4xl font-black tracking-tight">Hey! I&apos;m brian.ai.</p>
                     <p className="text-sm sm:text-base font-medium opacity-60 max-w-md">
                       Brian&apos;s portfolio sidekick. Ask about his projects, their status, his stack or soft skills — in English or Taglish, I&apos;ll show you, not just tell you. I also do general questions, math and weather, and I talk back{voice.supported ? '' : ' (in browsers that support it)'}.
@@ -1041,7 +1028,7 @@ const Chatbot = forwardRef(({ darkMode, soundEnabled = true, onTypeTick, onNavig
                     exit={{ opacity: 0, y: 4 }}
                     transition={{ duration: 0.15 }}
                     className="absolute bottom-full left-0 right-0 mb-2 flex flex-col gap-0.5 rounded-2xl border border-[color:var(--line)] p-1.5 shadow-xl"
-                    style={{ background: darkMode ? '#17172A' : '#FFFFFF' }}
+                    style={{ background: darkMode ? '#221C63' : '#FFFFFF' }}
                   >
                     {typeahead.map((q) => (
                       <button

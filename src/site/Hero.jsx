@@ -1,11 +1,10 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowDown, ArrowUpRight, Download, MessageSquare } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowDown, Download, MessageCircle } from 'lucide-react';
 
-import { Tile, Chars, Words, Scramble, Count, useOnScreen } from './motion';
+import { Chars, Words, Scramble, Count, Reveal, useOnScreen } from './motion';
 import { ROLES, TOOLS } from './data';
-import { getPalette, cssVars } from '../theme';
-import HeroInference from '../HeroInference';
-import h1 from '../assets/hero/brian-1.webp';
+import WaveSky from './WaveSky';
+import h1 from '../assets/hero/brian-service.webp';
 import h2 from '../assets/hero/brian-2.webp';
 import h3 from '../assets/hero/brian-3.webp';
 import h4 from '../assets/hero/brian-4.webp';
@@ -13,29 +12,69 @@ import h5 from '../assets/hero/brian-5.webp';
 import h6 from '../assets/hero/brian-6.webp';
 import brianCV from '../assets/Brian_Paul_Francisco_CV.pdf';
 
-const PHOTOS = [h1, h2, h3, h4, h5, h6];
-const SLIDE_MS = 3000;
+// ============================================================================
+// HERO — the painting (WaveSky) fills the screen. The name sits in its dark
+// swirl; Brian's photo is the sun of the picture, a 3D disc that tilts under
+// the pointer and changes photo on tap, with three facts orbiting it.
+// ============================================================================
 
-// the hero photo changes every 3 seconds: the next picture wipes in over the last one
-const Portrait = () => {
+// each photo with where the face is (fx, fy as fractions of the image), the
+// image's width / height, and how far to zoom so the face fills the disc
+const PHOTOS = [
+  { src: h1, a: 1, fx: 0.53, fy: 0.44, z: 1.15 },
+  { src: h2, a: 0.75, fx: 0.53, fy: 0.52, z: 1.7 },
+  { src: h3, a: 0.75, fx: 0.53, fy: 0.34, z: 2.1 },
+  { src: h4, a: 0.75, fx: 0.53, fy: 0.47, z: 1.55 },
+  { src: h5, a: 0.75, fx: 0.52, fy: 0.53, z: 1.3 },
+  { src: h6, a: 1.333, fx: 0.65, fy: 0.45, z: 1.6 },
+];
+
+// size and place the image (in % of the square disc) so the face sits in the
+// middle, without ever showing an empty edge
+const frame = ({ a, fx, fy, z }) => {
+  const w = z * 100 * (a >= 1 ? a : 1);
+  const h = z * 100 * (a >= 1 ? 1 : 1 / a);
+  const clamp = (v, size) => Math.min(0, Math.max(100 - size, v));
+  return { width: `${w}%`, height: `${h}%`, left: `${clamp(50 - fx * w, w)}%`, top: `${clamp(50 - fy * h, h)}%` };
+};
+const SLIDE_MS = 4500;
+
+const useManilaClock = () => {
+  const read = () => {
+    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Manila', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+    const get = (t) => parts.find((p) => p.type === t)?.value ?? '00';
+    return { h: get('hour'), m: get('minute') };
+  };
+  const [t, setT] = useState(read);
+  useEffect(() => {
+    const id = setInterval(() => setT(read()), 15000);
+    return () => clearInterval(id);
+  }, []);
+  return t;
+};
+
+// the sun: photo disc + halo + orbiting facts
+const Sun = () => {
   const box = useRef(null);
+  const disc = useRef(null);
   const visible = useOnScreen(box);
   const [i, setI] = useState(0);
   const [prev, setPrev] = useState(-1);
   const [tick, setTick] = useState(0);
+  const clock = useManilaClock();
+  const hour = Number(clock.h);
+  const awake = hour >= 8 && hour < 24;
 
-  // warm the other photos only after the page has settled, so they never compete with first paint
   useEffect(() => {
     const t = setTimeout(() => {
-      PHOTOS.slice(1).forEach((src) => {
+      PHOTOS.slice(1).forEach(({ src }) => {
         const im = new Image();
         im.src = src;
       });
-    }, 2000);
+    }, 2500);
     return () => clearTimeout(t);
   }, []);
 
-  // rotates only while the photo is on screen
   useEffect(() => {
     if (!visible) return undefined;
     const id = setTimeout(() => {
@@ -45,80 +84,82 @@ const Portrait = () => {
     return () => clearTimeout(id);
   }, [i, tick, visible]);
 
-  const pick = (k) => {
-    if (k === i) return;
+  const next = () => {
     setPrev(i);
-    setI(k);
+    setI((n) => (n + 1) % PHOTOS.length);
     setTick((t) => t + 1);
   };
 
-  return (
-    <>
-      <span ref={box} className="portrait-probe" aria-hidden="true" />
-      {PHOTOS.map((src, k) => (
-        <img
-          key={src}
-          src={src}
-          alt={k === i ? 'Photo of Brian Paul Francisco' : ''}
-          aria-hidden={k !== i}
-          className={`slide ${k === i ? 'on' : k === prev ? 'was' : ''}`}
-          draggable={false}
-          width={k === 5 ? 1000 : 750}
-          height={k === 5 ? 750 : 1000}
-          decoding={k === 0 ? 'sync' : 'async'}
-          fetchpriority={k === 0 ? 'high' : 'low'}
-          loading={k === 0 ? 'eager' : 'lazy'}
-        />
-      ))}
-      <div className="bars" style={{ '--dur': `${SLIDE_MS}ms` }}>
-        {PHOTOS.map((src, k) => (
-          <button type="button" key={`${src}-${k === i ? tick : 'x'}`} className={k === i ? 'now' : k < i ? 'done' : ''} onClick={() => pick(k)} aria-label={`Show photo ${k + 1}`}>
-            <i />
-          </button>
-        ))}
-      </div>
-      <div className="cap mono">
-        <span>B. P. Francisco</span>
-        <span>{String(i + 1).padStart(2, '0')} / {String(PHOTOS.length).padStart(2, '0')}</span>
-      </div>
-    </>
-  );
-};
-
-const useManilaClock = () => {
-  const read = () => {
-    const parts = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Asia/Manila',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false,
-    }).formatToParts(new Date());
-    const get = (t) => parts.find((p) => p.type === t)?.value ?? '00';
-    return { h: get('hour'), m: get('minute'), s: get('second') };
+  // the disc leans toward the pointer and a glare follows it
+  const lean = (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const r = disc.current.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    disc.current.style.setProperty('--rx', `${(-y * 22).toFixed(2)}deg`);
+    disc.current.style.setProperty('--ry', `${(x * 22).toFixed(2)}deg`);
+    disc.current.style.setProperty('--gx', `${((x + 0.5) * 100).toFixed(1)}%`);
+    disc.current.style.setProperty('--gy', `${((y + 0.5) * 100).toFixed(1)}%`);
   };
-  const [t, setT] = useState(read);
-  useEffect(() => {
-    const id = setInterval(() => setT(read()), 1000);
-    return () => clearInterval(id);
-  }, []);
-  return t;
-};
+  const rest = () => {
+    disc.current?.style.setProperty('--rx', '0deg');
+    disc.current?.style.setProperty('--ry', '0deg');
+  };
 
-// The ticking clock and the rotating role live in their own small components,
-// so a tick re-renders a few characters instead of the whole hero.
-const Clock = () => {
-  const clock = useManilaClock();
-  const hour = Number(clock.h);
-  const awake = hour >= 8 && hour < 24;
   return (
-    <div>
-      <div className="clock" aria-label={`Manila time ${clock.h}:${clock.m}`}>
-        {clock.h}:{clock.m}
-        <span className="s">:{clock.s}</span>
+    <div ref={box} className="sun" onPointerMove={lean} onPointerLeave={rest}>
+      <span className="sun-halo" aria-hidden="true" />
+      <span className="sun-ring" aria-hidden="true" />
+
+      <div ref={disc} className="sun-disc">
+        <button type="button" className="sun-photo" onClick={next} aria-label="Show the next photo of Brian">
+          {PHOTOS.map((ph, k) => (
+            <img
+              key={ph.src}
+              src={ph.src}
+              style={frame(ph)}
+              alt={k === i ? 'Photo of Brian Paul Francisco' : ''}
+              aria-hidden={k !== i}
+              className={`slide ${k === i ? 'on' : k === prev ? 'was' : ''}`}
+              draggable={false}
+              decoding={k === 0 ? 'sync' : 'async'}
+              fetchpriority={k === 0 ? 'high' : 'low'}
+              loading={k === 0 ? 'eager' : 'lazy'}
+            />
+          ))}
+          <span className="sun-glare" aria-hidden="true" />
+        </button>
       </div>
-      <p className="mono mute" style={{ margin: '0.6rem 0 0' }}>
-        Manila time · {awake ? 'probably coding' : 'probably asleep'}
+
+      <div className="orbit" role="list" aria-label="Quick facts">
+        <div className="moon m1" role="listitem">
+          <div className="moon-in">
+            <b>
+              <Count to={1.25} decimals={2} />
+            </b>
+            <span>GWA, BSIT</span>
+          </div>
+        </div>
+        <div className="moon m2" role="listitem">
+          <div className="moon-in">
+            <b>
+              <Count to={7} />
+            </b>
+            <span>apps live</span>
+          </div>
+        </div>
+        <div className="moon m3" role="listitem">
+          <div className="moon-in">
+            <b>
+              {clock.h}:{clock.m}
+            </b>
+            <span>{awake ? 'Manila, coding' : 'Manila, asleep'}</span>
+          </div>
+        </div>
+      </div>
+
+      <p className="sun-tip" aria-hidden="true">
+        Tap me for another photo
       </p>
     </div>
   );
@@ -131,121 +172,66 @@ const RoleLine = () => {
     return () => clearInterval(id);
   }, []);
   return (
-    <div className="role-line">
-      <span className="bar-mark" aria-hidden="true" />
+    <p className="hx-role">
       <Scramble text={ROLES[role]} trigger="mount" />
-    </div>
+    </p>
   );
 };
 
-export default function Hero({ darkMode, go, onAsk }) {
-  const vars = useMemo(() => cssVars(getPalette(darkMode)), [darkMode]);
-
+export default function Hero({ go, onAsk }) {
   return (
-    <section id="home" className="hero wrap" aria-label="Introduction">
-      <div className="bento">
-        {/* ---- name + pitch ---- */}
-        <Tile className="t-8 tb-4 hero-main" delay={0.05}>
-          <div className="hero-top">
-            <span className="status-pill">
-              <span className="live-dot" aria-hidden="true" />
-              Available for work · Manila
-            </span>
-            <Scramble className="mono mute hide-s" text="Portfolio / Ed. 2026" delay={0.3} trigger="mount" />
-          </div>
+    <section id="home" className="hx" aria-label="Introduction">
+      <WaveSky />
 
-          <h1 className="hero-name display">
+      <div className="wrap hx-in">
+        <Reveal className="hx-copy" rv="fade">
+          <span className="hx-status">
+            <span className="live-dot" aria-hidden="true" />
+            Available for work in Manila
+          </span>
+
+          <h1 className="hx-name">
             <span className="row">
-              <Chars text="Brian Paul" delay={0.35} />
+              <Chars text="Brian Paul" delay={0.2} />
             </span>
             <span className="row">
-              <Chars text="Francisco" delay={0.55} />
-              <span className="serif">
-                <Chars text="(dev)" delay={0.95} />
-              </span>
+              <Chars text="Francisco" delay={0.4} />
             </span>
           </h1>
 
-          <div className="hero-foot">
-            <div style={{ display: 'grid', gap: '1.25rem', maxWidth: '40rem' }}>
-              <RoleLine />
-              <p className="hero-lede">
-                <Words
-                  delay={0.35}
-                  text="A fresh BSIT grad from Manila who builds full-stack apps with LLMs inside, and cares as much about how they feel as how they work."
-                />
-              </p>
-              <div className="hero-actions">
-                <a className="btn solid" href={brianCV} download="Brian_Paul_Francisco_CV.pdf">
-                  <Download /> Download CV
-                </a>
-                <a className="btn" href="#projects" onClick={go('projects')}>
-                  See my work <ArrowDown />
-                </a>
-                <button type="button" className="text-link mono" onClick={() => onAsk()}>
-                  <MessageSquare /> Ask me anything
-                </button>
-              </div>
-            </div>
-          </div>
-        </Tile>
+          <RoleLine />
 
-        {/* ---- portrait ---- */}
-        <Tile className="t-4 tb-2 portrait" ticks={false} delay={0.2}>
-          <Portrait />
-          <span className="tag-v mono">Fig. 01 — the developer</span>
-        </Tile>
+          <p className="hx-lede">
+            <Words
+              delay={0.3}
+              text="A fresh BSIT grad who builds full-stack apps with LLMs inside, and cares as much about how they feel as how they work."
+            />
+          </p>
 
-        {/* ---- status + clock ---- */}
-        <Tile className="t-3 tb-3" delay={0.28}>
-          <div className="stack-v">
-            <div className="tile-label mono" style={{ marginBottom: 0 }}>
-              <span>
-                <span className="live-dot" />
-                Available for work
-              </span>
-            </div>
-            <Clock />
-          </div>
-        </Tile>
-
-        {/* ---- numbers ---- */}
-        <Tile className="t-2 tb-3 x-1" tone="lav" delay={0.34}>
-          <div className="stack-v">
-            <span className="mono mute">GWA</span>
-            <div className="stat-num">
-              <Count to={1.25} decimals={2} />
-            </div>
-            <span className="mono mute">Graduated BSIT</span>
-          </div>
-        </Tile>
-        <Tile className="t-2 tb-3 x-1" tone="yale" delay={0.4}>
-          <div className="stack-v">
-            <span className="mono mute">Apps live</span>
-            <div className="stat-num">
-              0<Count to={7} />
-            </div>
-            <span className="mono mute">5 with LLMs</span>
-          </div>
-        </Tile>
-
-        {/* ---- live inference ---- */}
-        <Tile className="t-5 m-6" delay={0.46} style={vars}>
-          <div className="tile-label mono">
-            <span>
-              <span className="dot" />
-              Ask the assistant
-            </span>
-            <button type="button" className="link-u mono" onClick={() => onAsk()} style={{ background: 'none', border: 0, cursor: 'pointer', color: 'inherit', padding: 0 }}>
-              Open chat <ArrowUpRight size={12} style={{ display: 'inline', verticalAlign: '-2px' }} />
+          <div className="hx-actions">
+            <a className="btn3d is-sun" href="#projects" onClick={go('projects')}>
+              See my work <ArrowDown />
+            </a>
+            <a className="btn3d" href={brianCV} download="Brian_Paul_Francisco_CV.pdf">
+              <Download /> Download CV
+            </a>
+            <button type="button" className="btn3d is-ghost" onClick={() => onAsk()}>
+              <MessageCircle /> Ask brian.ai
             </button>
           </div>
-          <HeroInference darkMode={darkMode} onAsk={onAsk} />
-        </Tile>
+        </Reveal>
+
+        <div className="hx-visual">
+          <Sun />
+        </div>
       </div>
 
-      <div className="marquee" aria-label="Tools I use">
-        <div className="marquee-track">
+      <p className="hx-hint" aria-hidden="true">
+        Poke a cloud, fling a planet, tilt the sky.
+      </p>
+
+      <div className="ribbon" aria-label="Tools I use">
+        <div className="ribbon-track">
           {[...TOOLS, ...TOOLS].map((t, i) => (
             <span key={i} aria-hidden={i >= TOOLS.length}>
               {t}

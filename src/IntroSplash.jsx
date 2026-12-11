@@ -44,11 +44,11 @@ const TIMING = {
 // the intro follows the device's display mode, like the rest of the site
 const THEMES = {
   dark: {
-    bg: '#05070C',
+    bg: '#14103F',
     bar: '#000000',
     ink: '255,255,255',
-    glowA: 'rgba(15,73,154,0.22)',
-    glowB: 'rgba(141,111,160,0.14)',
+    glowA: 'rgba(47, 91, 234,0.22)',
+    glowB: 'rgba(255, 92, 138,0.14)',
     vignette: 'rgba(0,0,0,0.6)',
     grain: { opacity: 0.05 },
     grad: 'is-grad',
@@ -56,16 +56,16 @@ const THEMES = {
     wordGlow: '0 0 40px rgba(255,255,255,0.18)',
   },
   light: {
-    bg: '#EEEFF3',
+    bg: '#E8EDFF',
     bar: '#E2E4EB',
     ink: '11,11,12',
-    glowA: 'rgba(118,164,194,0.22)',
-    glowB: 'rgba(141,111,160,0.13)',
-    vignette: 'rgba(14,53,108,0.12)',
+    glowA: 'rgba(124, 198, 242,0.22)',
+    glowB: 'rgba(255, 92, 138,0.13)',
+    vignette: 'rgba(26, 22, 80,0.12)',
     grain: { opacity: 0.04 },
     grad: 'is-grad-light',
     rule: 'rgba(11,11,12,0.35)',
-    wordGlow: '0 10px 40px rgba(141,111,160,0.12)',
+    wordGlow: '0 10px 40px rgba(255, 92, 138,0.12)',
   },
 };
 
@@ -92,7 +92,7 @@ const Styles = () => (
     @keyframes is-drift-a { 0%,100% { transform: translate(-12%, -8%) scale(1); } 50% { transform: translate(6%, 4%) scale(1.15); } }
     @keyframes is-drift-b { 0%,100% { transform: translate(10%, 10%) scale(1.1); } 50% { transform: translate(-6%, -2%) scale(0.95); } }
     @keyframes is-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-    @keyframes is-sound-ring { 0% { box-shadow: 0 0 0 0 rgba(221,188,235,.55); } 100% { box-shadow: 0 0 0 18px rgba(221,188,235,0); } }
+    @keyframes is-sound-ring { 0% { box-shadow: 0 0 0 0 rgba(255, 194, 58,.55); } 100% { box-shadow: 0 0 0 18px rgba(255, 194, 58,0); } }
     .is-sound { animation: is-sound-ring 1.6s ease-out infinite; }
     @media (prefers-reduced-motion: reduce) { .is-sound { animation: none; } }
     @keyframes is-rule { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
@@ -103,12 +103,12 @@ const Styles = () => (
     .is-sub { animation: is-sub 0.14s ease-out both; }
     .is-final { animation: is-final 0.6s cubic-bezier(.22,1,.36,1) both; }
     .is-grad {
-      background-image: linear-gradient(100deg, #DDBCEB 0%, #DDBCEB 22%, #FFFFFF 40%, #76A4C2 60%, #8D6FA0 78%, #8D6FA0 100%);
+      background-image: linear-gradient(100deg, #FFC23A 0%, #FFC23A 22%, #FFFFFF 40%, #7CC6F2 60%, #FF5C8A 78%, #FF5C8A 100%);
       background-size: 100% 100%;
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .is-grad-light {
-      background-image: linear-gradient(100deg, #0E356C 0%, #0F499A 22%, #0B0B0C 42%, #8D6FA0 62%, #0F499A 78%, #0E356C 100%);
+      background-image: linear-gradient(100deg, #1A1650 0%, #2F5BEA 22%, #0B0B0C 42%, #FF5C8A 62%, #2F5BEA 78%, #1A1650 100%);
       background-size: 100% 100%;
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
@@ -242,7 +242,7 @@ const IntroSplash = ({ onDone, onLeave, dark = true, short = false }) => {
             <div
               className="is-progress h-full"
               style={{
-                background: 'linear-gradient(90deg, #DDBCEB, #8D6FA0)',
+                background: 'linear-gradient(90deg, #FFC23A, #FF5C8A)',
                 animation: reduced || !started ? 'none' : `is-line ${total - START_MS}ms ${START_MS}ms linear both`,
                 transform: started ? undefined : 'scaleX(0)',
               }}
@@ -272,7 +272,7 @@ const IntroSplash = ({ onDone, onLeave, dark = true, short = false }) => {
             data-music-control
             onClick={playMusic}
             className="is-sound absolute left-1/2 bottom-[22%] z-10 -translate-x-1/2 inline-flex items-center gap-3 min-h-14 px-7 rounded-full text-sm sm:text-base font-bold uppercase tracking-[0.2em]"
-            style={{ background: dark ? '#DDBCEB' : '#0E356C', color: dark ? '#0E356C' : '#FFFFFF' }}
+            style={{ background: dark ? '#FFC23A' : '#1A1650', color: dark ? '#1A1650' : '#FFFFFF' }}
           >
             <Volume2 size={20} /> Tap for sound
           </button>

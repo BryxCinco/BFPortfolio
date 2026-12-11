@@ -101,7 +101,7 @@ const certCategories = [
     id: 'ai',
     label: 'Artificial Intelligence',
     Icon: Cpu,
-    color: '#8D6FA0',
+    color: '#FF5C8A',
     short: 'AI',
     certs: [
       {
@@ -200,7 +200,7 @@ const certCategories = [
     id: 'uxui',
     label: 'UX/UI and Design',
     Icon: Palette,
-    color: '#8D6FA0',
+    color: '#FF5C8A',
     short: 'UX/UI',
     certs: [
       {
@@ -344,7 +344,7 @@ const certCategories = [
     id: 'softwareEngineering',
     label: 'Software Engineering',
     Icon: ShieldCheck,
-    color: '#76A4C2',
+    color: '#7CC6F2',
     short: 'Software Eng.',
     certs: [
       {
@@ -527,8 +527,8 @@ const VaultStyles = () => (
     .cv-scope :is(h1,h2,h3,h4,p,span,li).cv-tc { color: var(--tc) !important; }
 
     .cv-foil {
-      background: linear-gradient(115deg, transparent 18%, rgba(141,111,160,0.4) 30%, rgba(221,188,235,0.4) 40%,
-        rgba(141,111,160,0.4) 50%, rgba(0,240,255,0.4) 60%, rgba(255,234,0,0.35) 68%, transparent 80%);
+      background: linear-gradient(115deg, transparent 18%, rgba(255, 92, 138,0.4) 30%, rgba(255, 194, 58,0.4) 40%,
+        rgba(255, 92, 138,0.4) 50%, rgba(0,240,255,0.4) 60%, rgba(255,234,0,0.35) 68%, transparent 80%);
       background-size: 260% 260%;
       background-position: var(--px, 50%) var(--py, 50%);
       mix-blend-mode: var(--foil-blend);
@@ -701,7 +701,7 @@ const HoloCard = ({ cert, index = 0, reduced, onOpen }) => {
               #{pad2(cert.n)}/{TOTAL}
             </span>
             {cert.verified ? (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#76A4C2] text-[0.5625rem] font-black uppercase tracking-widest">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#7CC6F2] text-[0.5625rem] font-black uppercase tracking-widest">
                 <BadgeCheck size={11} className="text-white" />
                 <span className="cv-white">Verifiable</span>
               </span>

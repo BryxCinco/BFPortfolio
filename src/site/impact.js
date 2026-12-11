@@ -50,7 +50,7 @@ export function impact({ x, y, shake, tone = 'launch' } = {}) {
   const cy = y ?? h / 2;
   const dark = document.documentElement.classList.contains('dark');
   // ink for the lines on each frame: frame 1 sits on an inverted page, frame 2 on a normal one
-  const accent = tone === 'win' ? '#DDBCEB' : dark ? '#DDBCEB' : '#0F499A';
+  const accent = tone === 'win' ? '#FFC23A' : dark ? '#FFC23A' : '#2F5BEA';
 
   const root = document.createElement('div');
   root.className = `impact impact--${tone}`;
