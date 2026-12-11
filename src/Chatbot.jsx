@@ -26,7 +26,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { getPalette, cssVars } from './theme';
 import { getReply, CONTACT } from './ChatBrain';
 import AppIcon from './AppIcon';
-import RoboCat, { MiniCat } from './chat/RoboCat';
+import { MiniCat } from './chat/RoboCat';
+import TapCat from './chat/TapCat';
+import { VOICE_KEY, pickVoice, tune } from './chat/voice';
 import { launchSite } from './WarpHost';
 import { websites } from './Project';
 import { stackCategories } from './Stacks';
@@ -94,8 +96,6 @@ const STARTERS = [
   { label: 'Taglish', q: 'Ano mga project ni Brian?', Icon: Languages },
 ];
 
-const VOICE_KEY = 'bp_chat_voice';
-
 const shuffle = (arr) => {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -112,47 +112,7 @@ const shuffle = (arr) => {
 // keeps Chrome's online voices from going silent on longer answers.
 // ============================================================================
 
-// Female voices in order of preference: Edge's neural "Natural" voices, then
-// Chrome's Google voice, then Apple's (Ava/Zoe/Allison/Samantha…), then
-// Windows' Zira. Each voice is scored and the best one wins.
-const FEMALE_VOICES = [
-  /aria/i, /jenny/i, /ava/i, /emma/i, /michelle/i, /libby/i, /sonia/i, /natasha/i, /clara/i,
-  /google us english/i, /zoe/i, /allison/i, /samantha/i, /nicky/i, /susan/i, /serena/i, /kate/i,
-  /karen/i, /moira/i, /tessa/i, /martha/i, /victoria/i, /zira/i, /hazel/i, /google uk english female/i,
-];
-const MALE_HINTS = /(guy|davis|tony|jason|brian|andrew|christopher|eric|roger|steffan|ryan|thomas|william|david|mark|george|james|daniel|alex|fred|aaron|arthur|gordon|oliver|tom|evan|nathan|\bmale)/i;
-// Apple's character voices (old, nasal, robotic or sung) — never use these
-const NOVELTY = /(grandma|grandpa|flo|shelley|sandy|reed|rocko|eddy|albert|bad news|good news|bahh|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|kathy|ralph|deranged|hysterical|pipe organ)/i;
-
-const scoreVoice = (v) => {
-  const id = `${v.name} ${v.voiceURI ?? ''}`;
-  if (NOVELTY.test(id) || MALE_HINTS.test(v.name)) return -1;
-  let score = 1;
-  const rank = FEMALE_VOICES.findIndex((re) => re.test(v.name));
-  if (rank >= 0) score += (FEMALE_VOICES.length - rank) * 3;
-  if (/natural|neural/i.test(id)) score += 120;
-  if (/premium/i.test(id)) score += 80;
-  if (/enhanced/i.test(id)) score += 50;
-  if (/compact/i.test(id)) score -= 10;
-  if (/en[-_]US/i.test(v.lang)) score += 6;
-  else if (/en[-_](GB|AU|IE|CA)/i.test(v.lang)) score += 3;
-  return score;
-};
-
-const pickVoice = () => {
-  const voices = (window.speechSynthesis?.getVoices?.() ?? []).filter((v) => /^en/i.test(v.lang));
-  let best = null;
-  let bestScore = 0;
-  for (const v of voices) {
-    const sc = scoreVoice(v);
-    if (sc > bestScore) {
-      best = v;
-      bestScore = sc;
-    }
-  }
-  // nothing female and clean? let the browser use its own default voice
-  return best;
-};
+// The voice itself is picked in chat/voice.js, shared with the buddy.
 
 const speakable = (text) =>
   text
@@ -240,13 +200,7 @@ function useVoice() {
         setSpeakingId(null);
       };
       parts.forEach((part, i) => {
-        const u = new SpeechSynthesisUtterance(part);
-        if (voice) u.voice = voice;
-        u.lang = voice?.lang ?? 'en-US';
-        u.rate = 1;
-        // only the neural voices like a slight lift; others sound strained
-        u.pitch = voice && /natural|neural/i.test(voice.name) ? 1.05 : 1;
-        u.volume = 1;
+        const u = tune(new SpeechSynthesisUtterance(part), voice);
         if (i === parts.length - 1) u.onend = done;
         u.onerror = done;
         window.speechSynthesis.speak(u);
@@ -309,16 +263,23 @@ const ChatStyles = () => (
 );
 
 // the assistant's face: the robo-cat, whose expression follows the chat state.
-// Small sizes (message avatars) use the still mini version.
+// Big ones react when tapped (TapCat); small sizes (message avatars) use the
+// still mini version.
 const ORB_MOOD = { idle: 'idle', thinking: 'think', speaking: 'happy', listening: 'surprised', hello: 'wave' };
-const Orb = ({ state = 'idle', size = 40 }) =>
+const Orb = ({ state = 'idle', size = 40, bubble }) =>
   size <= 34 ? (
     <span className={`cb-mini inline-flex shrink-0 ${state === 'thinking' ? 'cb-breathe' : ''}`} style={{ width: size, height: size }}>
       <MiniCat size={size} />
     </span>
   ) : (
     <span className="cb-cat inline-flex shrink-0" style={{ width: size, height: size }}>
-      <RoboCat size={size} mood={ORB_MOOD[state] || 'idle'} talking={state === 'speaking'} />
+      <TapCat
+        size={size}
+        mood={ORB_MOOD[state] || 'idle'}
+        talking={state === 'speaking'}
+        quiet={state === 'speaking' || state === 'listening'}
+        bubble={bubble}
+      />
     </span>
   );
 
@@ -847,7 +808,7 @@ const Chatbot = forwardRef(({ darkMode, soundEnabled = true, onTypeTick, onNavig
           />
 
           {/* header */}
-          <div className="relative shrink-0 border-b border-[color:var(--line)]" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
+          <div className="relative z-10 shrink-0 border-b border-[color:var(--line)]" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
             <div className="max-w-3xl mx-auto w-full flex items-center gap-3 px-4 sm:px-6 py-3 sm:py-4">
               <Orb state={orbState} size={58} />
               <div className="min-w-0 flex-1">
@@ -899,7 +860,7 @@ const Chatbot = forwardRef(({ darkMode, soundEnabled = true, onTypeTick, onNavig
               {messages.length === 0 && !isWaiting && (
                 <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col gap-6 my-auto">
                   <div className="flex flex-col items-center text-center gap-4">
-                    <Orb state="hello" size={150} />
+                    <Orb state="hello" size={150} bubble="under" />
                     <p className="text-3xl sm:text-4xl font-black tracking-tight">Hey! I&apos;m brian.ai.</p>
                     <p className="text-sm sm:text-base font-medium opacity-60 max-w-md">
                       Brian&apos;s portfolio sidekick. Ask about his projects, their status, his stack or soft skills — in English or Taglish, I&apos;ll show you, not just tell you. I also do general questions, math and weather, and I talk back{voice.supported ? '' : ' (in browsers that support it)'}.
